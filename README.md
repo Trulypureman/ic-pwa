@@ -38,13 +38,16 @@ Customers send IC or driving licence screenshots to the shop phone. Printing the
 
 | File | Purpose |
 |---|---|
-| `index.html` | The whole app (HTML, CSS, JavaScript, PDF writer) |
-| `manifest.json` | PWA install details |
+| `index.html` | The app markup and main JavaScript (tools, PDF writer) |
+| `app.css` | The whole look: "Job Ticket" design (paper & ink, crop marks, mono specs), dark mode, motion |
+| `app.js` | Install button, step progress, step reveal, success stamp, ink-press ripple, offline notice |
+| `qr.js` | QR Maker (in A5 QR Poster) and "Get this app" QR (in About); loads `lib/qrcode.js` on demand |
+| `manifest.json` | PWA install details and app-icon shortcuts |
 | `sw.js` | Service worker (offline support, network-first updates) |
 | `lib/` | docx-preview (Apache-2.0), JSZip (MIT), html2canvas (MIT) for .docx conversion; qpdf 11 WebAssembly (`qpdf.js` + `qpdf.wasm`, Apache-2.0, build by @neslinesli93/qpdf-wasm, ISC) for Unlock PDF. Each loads only when its section is used |
 | `donate-qr.png` | DuitNow QR for the Easter egg (tap the header logo 15 times) |
 | `doodle-body.webp`, `doodle-arm.webp` | Doodle for the second Easter egg (tap the "&" in "Synly Trading & Bookstore" 10 times); the arm is a separate layer so it can wave |
-| `fonts/` | IBM Plex Sans (SIL Open Font License), self-hosted so it works offline |
+| `fonts/` | Bricolage Grotesque (headings), Atkinson Hyperlegible (text), IBM Plex Mono (labels), IBM Plex Sans (used when drawing PDFs); all SIL Open Font License, self-hosted so they work offline |
 | `logo.png` | Synly logo shown in the header |
 | `icon-192.png`, `icon-512.png` | Home-screen icons |
 
@@ -87,6 +90,16 @@ Upload the new files with the same names and commit. Open the app; when a "new v
 Everything runs in the browser on the phone. No server, no upload, no storage of customer images. Handle printed and shared copies of IC carefully.
 
 ## Changelog
+
+### v1.3 (27 Nov 2026) — "Job Ticket" redesign (designed and coded with Kimi K3, integrated and tested by Claude)
+- New look: warm paper and black ink, square sheets with hard offset shadows, crop marks, mono print specs, rubber-stamp open/closed badge, CMYK dots; the five stacked old CSS layers replaced by one `app.css`
+- New fonts: Bricolage Grotesque, Atkinson Hyperlegible (built for easy reading), IBM Plex Mono
+- Home: "What are we printing today?" heading, tools as a grid of button tiles, Install app button
+- Tool screens: STEP badges and a STEP n / N progress bar in the header that follows your scroll; previews captioned with the paper size
+- QR Maker (in A5 QR Poster): link, WhatsApp, Wi-Fi or text, optional caption, live preview; put it on the A5 poster or save as PNG
+- About: "Get this app" QR for customers at the counter, plus Share app
+- Long-press app-icon shortcuts: IC Copy, To PDF, Unlock PDF, Stamp Booking; offline / back-online notices
+- Motion: steps slide in as you scroll, ink-press ripple, SAVED / SENT rubber stamp when a file is saved or sent, registration-mark loading spinner, title hand-off between home and tool, light haptic tap; all off with "reduce motion"
 
 ### v1.2 (8 Nov 2026)
 - Receive images shared from WhatsApp or Gallery (Android, installed app)

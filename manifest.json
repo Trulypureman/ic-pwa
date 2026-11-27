@@ -8,8 +8,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#eef5f0",
-  "theme_color": "#eef5f0",
+  "background_color": "#F6F4EC",
+  "theme_color": "#F6F4EC",
   "categories": [
     "productivity",
     "utilities"
@@ -39,6 +39,12 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "shortcuts": [
+    { "name": "IC Copy", "short_name": "IC Copy", "description": "Front & back of an IC on one A4", "url": "./index.html#ic", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "To PDF", "short_name": "To PDF", "description": "Photos, Word files and scans to one PDF", "url": "./index.html#pdf", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Unlock PDF", "short_name": "Unlock PDF", "description": "Remove a PDF password", "url": "./index.html#unlock", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Stamp Booking", "short_name": "Stamp", "description": "Design and order a stamp", "url": "./index.html#stamp", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
   ],
   "share_target": {
     "action": "./share-target",
