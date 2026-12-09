@@ -46,14 +46,19 @@ test('Resize Photo: stays under the chosen limit', async ({ app }) => {
   await open(app, 'resize');
   // A big noisy photo is hard to compress, so it really has to shrink.
   const png = await app.evaluate(async () => {
-    const c = document.createElement('canvas'); c.width = 1600; c.height = 1200;
-    const g = c.getContext('2d')!; const d = g.createImageData(1600, 1200);
+    const c = document.createElement('canvas');
+    c.width = 1600;
+    c.height = 1200;
+    const g = c.getContext('2d')!;
+    const d = g.createImageData(1600, 1200);
     for (let i = 0; i < d.data.length; i++) d.data[i] = (i * 2654435761) % 251;
     g.putImageData(d, 0, 0);
     const b = await new Promise<Blob>((r) => c.toBlob((x) => r(x!), 'image/png'));
     return Array.from(new Uint8Array(await b.arrayBuffer()));
   });
-  await app.locator('#rsi').setInputFiles({ name: 'noisy.png', mimeType: 'image/png', buffer: Buffer.from(png) });
+  await app
+    .locator('#rsi')
+    .setInputFiles({ name: 'noisy.png', mimeType: 'image/png', buffer: Buffer.from(png) });
   await idle(app);
   await app.locator('label.chip:has(input[name=rst][value="100"])').click();
   await idle(app);

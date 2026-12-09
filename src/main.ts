@@ -7,9 +7,8 @@
 import './styles/app.css';
 
 import { init as ic_copy } from './features/ic-copy/ic-copy';
-import { init as incoming } from './core/incoming';
+import { init as incoming } from './app/incoming';
 import { init as crop } from './core/crop';
-import { init as output } from './core/output';
 import { init as qr_poster } from './features/qr-poster/qr-poster';
 import { init as nav } from './core/nav';
 import { init as to_pdf } from './features/to-pdf/to-pdf';
@@ -31,7 +30,6 @@ import { init as qrMaker } from './features/qr-poster/qr-maker';
 ic_copy();
 incoming();
 crop();
-output();
 qr_poster();
 nav();
 to_pdf();

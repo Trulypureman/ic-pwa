@@ -1,0 +1,7 @@
+dist
+public/lib
+node_modules
+package-lock.json
+tests/fixtures
+# whitespace inside index.html affects layout; format it by hand
+index.html

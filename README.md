@@ -34,34 +34,55 @@ Customers send IC or driving licence screenshots to the shop phone. Printing the
 - **Scan** (in To PDF): take a photo of a document, drag the 4 corners, and it is straightened and cleaned (Colour, Grey or Black & white), snapping to A4 proportions when close; each scan becomes a PDF page
 - Works offline once installed; nothing is uploaded or stored
 
-## Files
+## Project layout
 
-| File | Purpose |
-|---|---|
-| `index.html` | The app markup and main JavaScript (tools, PDF writer) |
-| `app.css` | The whole look: "Job Ticket" design (paper & ink, crop marks, mono specs), dark mode, motion |
-| `app.js` | Install button, step progress, step reveal, success stamp, ink-press ripple, offline notice |
-| `qr.js` | QR Maker (in A5 QR Poster) and "Get this app" QR (in About); loads `lib/qrcode.js` on demand |
-| `manifest.json` | PWA install details and app-icon shortcuts |
-| `sw.js` | Service worker (offline support, network-first updates) |
-| `lib/` | docx-preview (Apache-2.0), JSZip (MIT), html2canvas (MIT) for .docx conversion; qpdf 11 WebAssembly (`qpdf.js` + `qpdf.wasm`, Apache-2.0, build by @neslinesli93/qpdf-wasm, ISC) for Unlock PDF. Each loads only when its section is used |
-| `donate-qr.png` | DuitNow QR for the Easter egg (tap the header logo 15 times) |
-| `doodle-body.webp`, `doodle-arm.webp` | Doodle for the second Easter egg (tap the "&" in "Synly Trading & Bookstore" 10 times); the arm is a separate layer so it can wave |
-| `fonts/` | Bricolage Grotesque (headings), Atkinson Hyperlegible (text), IBM Plex Mono (labels), IBM Plex Sans (used when drawing PDFs); all SIL Open Font License, self-hosted so they work offline |
-| `logo.png` | Synly logo shown in the header |
-| `icon-192.png`, `icon-512.png` | Home-screen icons |
+```
+index.html            all screens (HTML only; the code is in src/)
+src/
+  main.ts             start-up: runs each module's init() in order
+  app/                app-wide wiring: shared files, start-up, UI touches
+  core/               shared helpers every feature uses (crop screen, PDF writer,
+                      save/share/print, busy overlay, toast, navigation…)
+  features/<name>/    one folder per service (ic-copy, stamp, unlock, …)
+  styles/app.css      the whole look
+  types/              type notes for the libraries in public/lib
+public/               copied as-is: icons, fonts, emblems, manifest, sw.js,
+                      lib/ (qpdf, JSZip, docx-preview, html2canvas, qrcode)
+tests/
+  unit/               fast checks of pure logic (Vitest)
+  e2e/                every service used like a person would, on a phone screen (Playwright)
+  fixtures/           sample files the tests use (fake IC, locked PDFs, a .docx…)
+docs/                 decisions (adr/), notes for AI agents (agents/)
+```
 
-## Install on GitHub Pages
+Rules that keep it tidy (a test checks the first two):
 
-1. Create a public repository.
-2. Upload the six files above to the repository root (not the zip).
-3. Settings, Pages, Deploy from a branch, `main` and `/(root)`, Save.
-4. Open `https://YOUR-USERNAME.github.io/REPO-NAME/` in Chrome on the shop phone.
-5. Menu, Add to Home screen.
+- `core/` never imports from `features/` or `app/`.
+- A feature never imports from `app/`.
+- Libraries in `public/lib/` load only when a screen first needs them, so the app starts fast.
 
-## Update
+New here? Read [CONTRIBUTING.md](CONTRIBUTING.md), then [GLOSSARY.md](GLOSSARY.md) for the shop words and the short names used in code.
 
-Upload the new files with the same names and commit. Open the app; when a "new version is ready" message appears, tap Reload. If the old one persists, clear the site data in Chrome, or remove and re-add the home-screen icon.
+## Develop
+
+You need [Node.js](https://nodejs.org) 22 or newer.
+
+```bash
+npm install          # once
+npm run dev          # open the address it prints; changes show instantly
+npm run check        # types + unit tests + build + browser tests (run before every push)
+```
+
+## Publish
+
+Every push to `main` is tested and published to GitHub Pages by GitHub Actions
+(`.github/workflows/deploy.yml`). If a test fails, nothing is published and the
+live app stays as it was.
+
+One-time setup (repository owner): Settings → Pages → Build and deployment →
+Source: **GitHub Actions**.
+
+On the phone, the app updates itself: a "new version is ready" message appears; tap Reload.
 
 ## How to use
 
@@ -92,6 +113,7 @@ Everything runs in the browser on the phone. No server, no upload, no storage of
 ## Changelog
 
 ### v1.3 (27 Nov 2026) — "Job Ticket" redesign (designed and coded with Kimi K3, integrated and tested by Claude)
+
 - New look: warm paper and black ink, square sheets with hard offset shadows, crop marks, mono print specs, rubber-stamp open/closed badge, CMYK dots; the five stacked old CSS layers replaced by one `app.css`
 - New fonts: Bricolage Grotesque, Atkinson Hyperlegible (built for easy reading), IBM Plex Mono
 - Home: "What are we printing today?" heading, tools as a grid of button tiles, Install app button
@@ -102,6 +124,7 @@ Everything runs in the browser on the phone. No server, no upload, no storage of
 - Motion: steps slide in as you scroll, ink-press ripple, SAVED / SENT rubber stamp when a file is saved or sent, registration-mark loading spinner, title hand-off between home and tool, light haptic tap; all off with "reduce motion"
 
 ### v1.2 (8 Nov 2026)
+
 - Receive images shared from WhatsApp or Gallery (Android, installed app)
 - Crop and remove buttons on each card; Swap button; Clear all now asks first
 - Print button (true A4, no margins)
@@ -113,6 +136,7 @@ Everything runs in the browser on the phone. No server, no upload, no storage of
 - Manifest: separate any/maskable icons, app id and description
 
 ### v1.1 (7 Nov 2026)
+
 - Cards now centred horizontally and vertically on A4
 - Added rotate left and right in the crop screen
 - Added credit line: "Created by AhChai for Synly Trading & Bookstore S/B"
@@ -121,6 +145,7 @@ Everything runs in the browser on the phone. No server, no upload, no storage of
 - Service worker now fetches the latest version first, so updates arrive automatically
 
 ### v1.0 (7 Nov 2026)
+
 - First release: crop front and back, A4 PDF output with real-size cards
 - Border and grayscale options, size % calibration
 - Save PDF, Save JPEG and Share

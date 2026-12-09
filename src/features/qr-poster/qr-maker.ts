@@ -7,32 +7,49 @@ import { toast } from '../../core/toast';
 import { qpaint } from './qr-poster';
 
 export function init() {
-
-  function el(tag, cls, txt) {
+  function el(tag: string, cls?: string | null, txt?: string): any {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
     if (txt != null) e.textContent = txt;
     return e;
   }
-  function gid(id) { return document.getElementById(id); }
-  function T(m) { toast(m); }
+  function gid(id) {
+    return document.getElementById(id);
+  }
+  function T(m) {
+    toast(m);
+  }
   function bytes(s) {
-    try { return new TextEncoder().encode(s).length; } catch (e) { return s.length; }
+    try {
+      return new TextEncoder().encode(s).length;
+    } catch (e) {
+      return s.length;
+    }
   }
 
   /* ---------- lazy-load lib/qrcode.js ---------- */
   var libState = 0; // 0 none, 1 loading, 2 ready, 3 failed
   var pending = [];
   var qrh = null;
-  function setHint(m) { if (qrh) qrh.textContent = m; }
+  function setHint(m) {
+    if (qrh) qrh.textContent = m;
+  }
   function libReady() {
     libState = 2;
-    var f = pending; pending = [];
-    for (var i = 0; i < f.length; i++) { try { f[i](); } catch (e) {} }
+    var f = pending;
+    pending = [];
+    for (var i = 0; i < f.length; i++) {
+      try {
+        f[i]();
+      } catch (e) {}
+    }
   }
   function ensureLib() {
     if (libState === 2) return;
-    if (window.qrcode) { libReady(); return; }
+    if (window.qrcode) {
+      libReady();
+      return;
+    }
     if (libState === 1 || libState === 3) return;
     libState = 1;
     var s = document.createElement('script');
@@ -44,22 +61,36 @@ export function init() {
           qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
       } catch (e) {}
       if (window.qrcode) libReady();
-      else { libState = 3; setHint('QR library could not be loaded.'); }
+      else {
+        libState = 3;
+        setHint('QR library could not be loaded.');
+      }
     };
-    s.onerror = function () { libState = 3; setHint('QR library could not be loaded.'); };
+    s.onerror = function () {
+      libState = 3;
+      setHint('QR library could not be loaded.');
+    };
     (document.head || document.documentElement).appendChild(s);
   }
   function onReady(fn) {
-    if (libState === 2) { fn(); return; }
-    if (libState === 3) { setHint('QR library could not be loaded.'); return; }
+    if (libState === 2) {
+      fn();
+      return;
+    }
+    if (libState === 3) {
+      setHint('QR library could not be loaded.');
+      return;
+    }
     pending.push(fn);
     ensureLib();
   }
   function watch(view, render) {
     if (!view) return;
-    var mo = null, kicked = false;
+    var mo = null,
+      kicked = false;
     function kick() {
-      if (kicked) return; kicked = true;
+      if (kicked) return;
+      kicked = true;
       if (mo) mo.disconnect();
       ensureLib();
       if (render) onReady(render);
@@ -67,7 +98,9 @@ export function init() {
     view.addEventListener('pointerdown', kick, true);
     view.addEventListener('focusin', kick, true);
     if ('MutationObserver' in window) {
-      mo = new MutationObserver(function () { if (!view.hidden) kick(); });
+      mo = new MutationObserver(function () {
+        if (!view.hidden) kick();
+      });
       mo.observe(view, { attributes: true, attributeFilter: ['hidden'] });
     }
     if (!view.hidden) kick();
@@ -78,17 +111,22 @@ export function init() {
     var qr = window.qrcode(0, 'M');
     qr.addData(text);
     qr.make();
-    var n = qr.getModuleCount(), tot = n + 8;
+    var n = qr.getModuleCount(),
+      tot = n + 8;
     var m = fitW ? Math.max(1, Math.floor(fitW / tot)) : Math.max(1, Math.ceil(minW / tot));
     var size = tot * m;
     var cap = (caption || '').slice(0, 40);
-    var fs = 0, gap = 0, capH = 0, x = canvas.getContext('2d');
+    var fs = 0,
+      gap = 0,
+      capH = 0,
+      x = canvas.getContext('2d');
     if (cap) {
       gap = Math.max(4, Math.round(m * 1.5));
       fs = Math.max(10, Math.round(m * 3));
       x.font = '700 ' + fs + 'px "Atkinson Hyperlegible", system-ui, sans-serif';
-      var maxW = size - Math.max(8, m * 2), w = x.measureText(cap).width;
-      if (w > maxW) fs = Math.max(8, Math.floor(fs * maxW / w));
+      var maxW = size - Math.max(8, m * 2),
+        w = x.measureText(cap).width;
+      if (w > maxW) fs = Math.max(8, Math.floor((fs * maxW) / w));
       capH = gap + Math.ceil(fs * 1.35);
     }
     canvas.width = size;
@@ -98,8 +136,7 @@ export function init() {
     x.fillRect(0, 0, canvas.width, canvas.height);
     x.fillStyle = '#000';
     for (var r = 0; r < n; r++)
-      for (var c = 0; c < n; c++)
-        if (qr.isDark(r, c)) x.fillRect((c + 4) * m, (r + 4) * m, m, m);
+      for (var c = 0; c < n; c++) if (qr.isDark(r, c)) x.fillRect((c + 4) * m, (r + 4) * m, m, m);
     if (cap) {
       x.font = '700 ' + fs + 'px "Atkinson Hyperlegible", system-ui, sans-serif';
       x.textAlign = 'center';
@@ -125,7 +162,11 @@ export function init() {
           document.body.appendChild(a);
           a.click();
           a.remove();
-          setTimeout(function () { try { URL.revokeObjectURL(u); } catch (e) {} }, 4000);
+          setTimeout(function () {
+            try {
+              URL.revokeObjectURL(u);
+            } catch (e) {}
+          }, 4000);
         }, 'image/png');
       } else {
         a.href = canvas.toDataURL('image/png');
@@ -134,11 +175,13 @@ export function init() {
         a.remove();
       }
       T('QR saved');
-    } catch (e) { T('Could not save the QR'); }
+    } catch (e) {
+      T('Could not save the QR');
+    }
   }
 
   /* ---------- shared input builders ---------- */
-  function inp(id, attrs) {
+  function inp(id: string, attrs?: Record<string, string>): HTMLInputElement {
     var i = document.createElement('input');
     i.id = id;
     i.type = 'text';
@@ -148,7 +191,9 @@ export function init() {
   function radio(name, val, label, on) {
     var l = el('label', 'pick sm');
     var r = document.createElement('input');
-    r.type = 'radio'; r.name = name; r.value = val;
+    r.type = 'radio';
+    r.name = name;
+    r.value = val;
     if (on) r.checked = true;
     l.appendChild(r);
     l.appendChild(el('b', null, label));
@@ -164,21 +209,33 @@ export function init() {
 
   /* ---------- 1. QR Maker in #mQR ---------- */
   var mQR = gid('mQR');
-  var state = { t: 'link', link: '', wa: '', wam: '', ws: '', wp: '', sec: 'WPA', hid: false, tx: '', cap: '' };
+  var state = {
+    t: 'link',
+    link: '',
+    wa: '',
+    wam: '',
+    ws: '',
+    wp: '',
+    sec: 'WPA',
+    hid: false,
+    tx: '',
+    cap: '',
+  };
   var KEY = 'synly-qr';
   try {
     var raw = localStorage.getItem(KEY);
     if (raw) {
       var sv = JSON.parse(raw);
-      for (var k in state)
-        if (k !== 'wp' && typeof sv[k] === typeof state[k]) state[k] = sv[k];
+      for (var k in state) if (k !== 'wp' && typeof sv[k] === typeof state[k]) state[k] = sv[k];
     }
   } catch (e) {}
 
-  var qrc = null, tm = 0;
+  var qrc = null,
+    tm = 0;
   if (mQR) {
     var lead = mQR.querySelector('.lead');
-    if (lead) lead.textContent = 'Make a QR code or use your merchant DuitNow QR, enlarged to A5 on A4 paper.';
+    if (lead)
+      lead.textContent = 'Make a QR code or use your merchant DuitNow QR, enlarged to A5 on A4 paper.';
 
     var sec = el('section', 'qrm');
     sec.appendChild(el('h2', null, 'Make a QR code'));
@@ -186,16 +243,35 @@ export function init() {
     var seg = el('div', 'seg');
     seg.setAttribute('role', 'radiogroup');
     seg.setAttribute('aria-label', 'QR code type');
-    [['link', 'Link'], ['wa', 'WhatsApp'], ['wifi', 'Wi-Fi'], ['text', 'Text']].forEach(function (p) {
+    [
+      ['link', 'Link'],
+      ['wa', 'WhatsApp'],
+      ['wifi', 'Wi-Fi'],
+      ['text', 'Text'],
+    ].forEach(function (p) {
       seg.appendChild(radio('qrt', p[0], p[1], state.t === p[0]));
     });
     sec.appendChild(seg);
 
     var tx = el('div', 'tx');
     tx.style.marginTop = '12px';
-    var iLink = inp('qrlnk', { inputmode: 'url', autocomplete: 'url', maxlength: '500', placeholder: 'e.g. synly.com.my' });
-    var iWa = inp('qrwa', { inputmode: 'tel', autocomplete: 'tel', maxlength: '20', placeholder: 'e.g. 012-766 4819' });
-    var iWaM = inp('qrwam', { autocomplete: 'off', maxlength: '300', placeholder: 'e.g. Hi, I want to print' });
+    var iLink = inp('qrlnk', {
+      inputmode: 'url',
+      autocomplete: 'url',
+      maxlength: '500',
+      placeholder: 'e.g. synly.com.my',
+    });
+    var iWa = inp('qrwa', {
+      inputmode: 'tel',
+      autocomplete: 'tel',
+      maxlength: '20',
+      placeholder: 'e.g. 012-766 4819',
+    });
+    var iWaM = inp('qrwam', {
+      autocomplete: 'off',
+      maxlength: '300',
+      placeholder: 'e.g. Hi, I want to print',
+    });
     var iWs = inp('qrws', { autocomplete: 'off', maxlength: '32', placeholder: 'e.g. Synly_WiFi' });
     var iWp = inp('qrwp', { autocomplete: 'off', maxlength: '63', placeholder: 'Wi-Fi password' });
     iWp.type = 'password';
@@ -213,14 +289,19 @@ export function init() {
     var seg2 = el('div', 'seg');
     seg2.setAttribute('role', 'radiogroup');
     seg2.setAttribute('aria-label', 'Wi-Fi security');
-    [['WPA', 'WPA/WPA2'], ['WEP', 'WEP'], ['nopass', 'None']].forEach(function (p) {
+    [
+      ['WPA', 'WPA/WPA2'],
+      ['WEP', 'WEP'],
+      ['nopass', 'None'],
+    ].forEach(function (p) {
       seg2.appendChild(radio('qrwe', p[0], p[1], state.sec === p[0]));
     });
     wbox.appendChild(seg2);
     var chip = el('label', 'chip');
     chip.style.marginTop = '10px';
     var iWh = document.createElement('input');
-    iWh.type = 'checkbox'; iWh.id = 'qrwh';
+    iWh.type = 'checkbox';
+    iWh.id = 'qrwh';
     iWh.checked = !!state.hid;
     chip.appendChild(iWh);
     chip.appendChild(document.createTextNode('Hidden network'));
@@ -234,7 +315,8 @@ export function init() {
     var box = el('div', 'qrbox');
     qrc = document.createElement('canvas');
     qrc.id = 'qrc';
-    qrc.width = 240; qrc.height = 240;
+    qrc.width = 240;
+    qrc.height = 240;
     qrc.setAttribute('role', 'img');
     qrc.setAttribute('aria-label', 'QR code preview');
     box.appendChild(qrc);
@@ -248,8 +330,10 @@ export function init() {
     var row = el('div', 'row');
     var bUse = el('button', 'p', 'Use on A5 poster');
     var bSave = el('button', null, 'Save QR (PNG)');
-    bUse.type = 'button'; bSave.type = 'button';
-    row.appendChild(bUse); row.appendChild(bSave);
+    bUse.type = 'button';
+    bSave.type = 'button';
+    row.appendChild(bUse);
+    row.appendChild(bSave);
     sec.appendChild(row);
 
     mQR.insertBefore(sec, mQR.querySelector('section'));
@@ -257,16 +341,20 @@ export function init() {
     function readState() {
       var r = sec.querySelector('input[name=qrt]:checked');
       state.t = r ? r.value : 'link';
-      state.link = iLink.value; state.wa = iWa.value; state.wam = iWaM.value;
-      state.ws = iWs.value; state.wp = iWp.value; state.tx = iTx.value; state.cap = iCap.value;
+      state.link = iLink.value;
+      state.wa = iWa.value;
+      state.wam = iWaM.value;
+      state.ws = iWs.value;
+      state.wp = iWp.value;
+      state.tx = iTx.value;
+      state.cap = iCap.value;
       var s2 = sec.querySelector('input[name=qrwe]:checked');
       state.sec = s2 ? s2.value : 'WPA';
       state.hid = iWh.checked;
     }
     function showType() {
       var all = tx.querySelectorAll('[data-t]');
-      for (var i = 0; i < all.length; i++)
-        all[i].hidden = all[i].getAttribute('data-t') !== state.t;
+      for (var i = 0; i < all.length; i++) all[i].hidden = all[i].getAttribute('data-t') !== state.t;
     }
     function persist() {
       try {
@@ -287,13 +375,16 @@ export function init() {
         if (!d) return '';
         if (d.slice(0, 2) === '00') d = d.slice(2);
         if (d.charAt(0) === '0') d = '60' + d.slice(1);
-        var u2 = 'https://wa.me/' + d, msg = state.wam.trim();
+        var u2 = 'https://wa.me/' + d,
+          msg = state.wam.trim();
         if (msg) u2 += '?text=' + encodeURIComponent(msg);
         return u2;
       }
       if (state.t === 'wifi') {
         if (!state.ws) return '';
-        var esc = function (s) { return String(s).replace(/([\\;,:"])/g, '\\$1'); };
+        var esc = function (s) {
+          return String(s).replace(/([\\;,:"])/g, '\\$1');
+        };
         var out = 'WIFI:T:' + state.sec + ';S:' + esc(state.ws) + ';';
         if (state.sec !== 'nopass') out += 'P:' + esc(state.wp) + ';';
         if (state.hid) out += 'H:true;';
@@ -303,11 +394,15 @@ export function init() {
     }
     function renderPreview() {
       var text = buildText();
-      if (!text) { blank(qrc); setHint(''); return; }
+      if (!text) {
+        blank(qrc);
+        setHint('');
+        return;
+      }
       onReady(function () {
         try {
           var n = paint(qrc, text, state.cap, 0, 288);
-          setHint(bytes(text) + ' bytes · QR version ' + ((n - 17) / 4) + ' · error correction M');
+          setHint(bytes(text) + ' bytes · QR version ' + (n - 17) / 4 + ' · error correction M');
         } catch (e) {
           blank(qrc);
           setHint('Too long for one QR');
@@ -315,22 +410,39 @@ export function init() {
       });
     }
     function queue() {
-      readState(); showType(); persist();
+      readState();
+      showType();
+      persist();
       clearTimeout(tm);
-      tm = setTimeout(renderPreview, 150);
+      tm = window.setTimeout(renderPreview, 150);
     }
     function hiRes() {
       var text = buildText();
-      if (!text) { T('Type something first'); return null; }
-      if (libState !== 2) { ensureLib(); T('QR library is loading — try again in a moment'); return null; }
+      if (!text) {
+        T('Type something first');
+        return null;
+      }
+      if (libState !== 2) {
+        ensureLib();
+        T('QR library is loading — try again in a moment');
+        return null;
+      }
       var c = document.createElement('canvas');
-      try { paint(c, text, state.cap, 1600, 0); }
-      catch (e) { T('Too long for one QR'); return null; }
+      try {
+        paint(c, text, state.cap, 1600, 0);
+      } catch (e) {
+        T('Too long for one QR');
+        return null;
+      }
       return c;
     }
 
-    iLink.value = state.link; iWa.value = state.wa; iWaM.value = state.wam;
-    iWs.value = state.ws; iTx.value = state.tx; iCap.value = state.cap;
+    iLink.value = state.link;
+    iWa.value = state.wa;
+    iWaM.value = state.wam;
+    iWs.value = state.ws;
+    iTx.value = state.tx;
+    iCap.value = state.cap;
     showType();
     sec.addEventListener('input', queue);
     sec.addEventListener('change', queue);
@@ -363,7 +475,8 @@ export function init() {
     asec.appendChild(el('h2', null, 'Get this app'));
     var abox = el('div', 'qrbox');
     var acv = document.createElement('canvas');
-    acv.width = 240; acv.height = 240;
+    acv.width = 240;
+    acv.height = 240;
     acv.setAttribute('role', 'img');
     acv.setAttribute('aria-label', 'QR code linking to this app');
     abox.appendChild(acv);
@@ -373,16 +486,22 @@ export function init() {
     var arow = el('div', 'row');
     var bShare = el('button', 'p', 'Share app');
     var bSave2 = el('button', null, 'Save QR');
-    bShare.type = 'button'; bSave2.type = 'button';
-    arow.appendChild(bShare); arow.appendChild(bSave2);
+    bShare.type = 'button';
+    bSave2.type = 'button';
+    arow.appendChild(bShare);
+    arow.appendChild(bSave2);
     asec.appendChild(arow);
     vA.appendChild(asec);
 
     function renderApp() {
-      try { paint(acv, url, 'Scan to get Synly PS', 0, 288); } catch (e) {}
+      try {
+        paint(acv, url, 'Scan to get Synly PS', 0, 288);
+      } catch (e) {}
     }
     function copyLink() {
-      var done = function () { T('Link copied'); };
+      var done = function () {
+        T('Link copied');
+      };
       function legacy() {
         try {
           var ta = document.createElement('textarea');
@@ -394,7 +513,9 @@ export function init() {
           document.execCommand('copy');
           ta.remove();
           done();
-        } catch (e) { T('Could not copy the link'); }
+        } catch (e) {
+          T('Could not copy the link');
+        }
       }
       if (navigator.clipboard && navigator.clipboard.writeText)
         navigator.clipboard.writeText(url).then(done, legacy);
@@ -406,14 +527,24 @@ export function init() {
           navigator.share({ title: 'Synly Printing Services', url: url }).then(null, function (err) {
             if (!err || err.name !== 'AbortError') copyLink();
           });
-        } catch (e) { copyLink(); }
+        } catch (e) {
+          copyLink();
+        }
       } else copyLink();
     });
     bSave2.addEventListener('click', function () {
-      if (libState !== 2) { ensureLib(); T('QR library is loading — try again in a moment'); return; }
+      if (libState !== 2) {
+        ensureLib();
+        T('QR library is loading — try again in a moment');
+        return;
+      }
       var c = document.createElement('canvas');
-      try { paint(c, url, 'Scan to get Synly PS', 1600, 0); }
-      catch (e) { T('Could not make the QR'); return; }
+      try {
+        paint(c, url, 'Scan to get Synly PS', 1600, 0);
+      } catch (e) {
+        T('Could not make the QR');
+        return;
+      }
       savePNG(c, 'synly-app-qr.png');
     });
 

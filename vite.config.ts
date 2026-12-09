@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { defineConfig, type Plugin } from 'vite';
+import { defineConfig, type Plugin } from 'vitest/config';
 
 /** Every file in a folder, as paths relative to it. */
 function listFiles(dir: string): string[] {
@@ -47,4 +47,8 @@ export default defineConfig({
     assetsInlineLimit: 0,
   },
   plugins: [serviceWorkerManifest()],
+  test: {
+    // fast unit tests only; browser tests live in tests/e2e (Playwright)
+    include: ['tests/unit/**/*.test.ts'],
+  },
 });

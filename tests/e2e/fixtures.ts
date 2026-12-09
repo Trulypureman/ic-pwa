@@ -8,9 +8,18 @@ export const FIXTURES = resolve('tests/fixtures');
 export const fixture = (name: string) => join(FIXTURES, name);
 
 const TYPES: Record<string, string> = {
-  '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css',
-  '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml',
-  '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.wasm': 'application/wasm',
+  '.html': 'text/html',
+  '.js': 'text/javascript',
+  '.mjs': 'text/javascript',
+  '.css': 'text/css',
+  '.json': 'application/json',
+  '.webmanifest': 'application/manifest+json',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.woff2': 'font/woff2',
+  '.wasm': 'application/wasm',
 };
 
 /** Records what the app passed to the phone's share sheet (WhatsApp etc.). */
@@ -24,7 +33,11 @@ export const test = base.extend<{ app: Page }>({
       if (path.endsWith('/')) path += 'index.html';
       const file = join(APP_DIR, path);
       if (!existsSync(file)) return route.fulfill({ status: 404, body: '' });
-      return route.fulfill({ status: 200, contentType: TYPES[extname(file)] ?? 'application/octet-stream', body: readFileSync(file) });
+      return route.fulfill({
+        status: 200,
+        contentType: TYPES[extname(file)] ?? 'application/octet-stream',
+        body: readFileSync(file),
+      });
     });
     // Pretend the phone can share files, and remember what was shared.
     await page.addInitScript(() => {
@@ -34,7 +47,14 @@ export const test = base.extend<{ app: Page }>({
       navigator.share = async (d?: ShareData) => {
         w.__shared.push({ files: (d?.files ?? []).map((f) => f.name), text: d?.text ?? '' });
       };
-      try { if (!sessionStorage.seeded) { localStorage.theme = 'light'; sessionStorage.seeded = '1'; } } catch { /* storage blocked */ }
+      try {
+        if (!sessionStorage.seeded) {
+          localStorage.theme = 'light';
+          sessionStorage.seeded = '1';
+        }
+      } catch {
+        /* storage blocked */
+      }
     });
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));
@@ -63,7 +83,8 @@ export async function download(page: Page, selector: string) {
   return d.suggestedFilename();
 }
 
-export const lastShare = (page: Page) => page.evaluate(() => (window as unknown as { __shared: Shared[] }).__shared.at(-1));
+export const lastShare = (page: Page) =>
+  page.evaluate(() => (window as unknown as { __shared: Shared[] }).__shared.at(-1));
 
 /** Pick a radio option the way a person does: tap its label. */
 export async function pick(page: Page, name: string, value: string): Promise<void> {
