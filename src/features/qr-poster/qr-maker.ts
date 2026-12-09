@@ -1,6 +1,12 @@
-// qr.js — QR Maker + Get this app
-(function () {
-  'use strict';
+/**
+ * QR Maker (inside A5 QR Poster) and the "Get this app" QR on the About page.
+ * The QR library (public/lib/qrcode.js) is loaded only when first needed.
+ */
+import { state as app } from '../../core/state';
+import { toast } from '../../core/toast';
+import { qpaint } from './qr-poster';
+
+export function init() {
 
   function el(tag, cls, txt) {
     var e = document.createElement(tag);
@@ -9,7 +15,7 @@
     return e;
   }
   function gid(id) { return document.getElementById(id); }
-  function T(m) { try { if (typeof toast === 'function') toast(m); } catch (e) {} }
+  function T(m) { toast(m); }
   function bytes(s) {
     try { return new TextEncoder().encode(s).length; } catch (e) { return s.length; }
   }
@@ -333,10 +339,9 @@
       var c = hiRes();
       if (!c) return;
       try {
-        // qimg/qsrc are top-level let bindings in the main script (shared global lexical scope), not window props
-        qimg = c;
-        qsrc = { img: c, st: { x: 0, y: 0, w: c.width, h: c.height } };
-        if (typeof qpaint === 'function') qpaint();
+        app.qimg = c;
+        app.qsrc = { img: c, st: { x: 0, y: 0, w: c.width, h: c.height } };
+        qpaint();
       } catch (e) {}
       var qg = gid('qg');
       if (qg && qg.scrollIntoView) qg.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -414,4 +419,4 @@
 
     watch(vA, renderApp);
   }
-})();
+}

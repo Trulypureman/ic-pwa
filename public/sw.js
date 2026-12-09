@@ -1,4 +1,11 @@
-const V='ic-v55',S='ic-share',A=['./','index.html','app.css','app.js','qr.js','lib/qrcode.js','fonts/bricolage-grotesque.woff2','fonts/atkinson-400.woff2','fonts/atkinson-700.woff2','fonts/ibm-plex-mono-500.woff2','manifest.json','logo.png','icon-192.png','icon-512.png','donate-qr.png','emblems/sarawak.svg','emblems/malaysia.png','fonts/ibm-plex-sans.woff2','lib/jszip.min.js','lib/qpdf.js','lib/qpdf.wasm','lib/docx-preview.min.js','lib/html2canvas.min.js'];
+/*
+ * Service worker: keeps the app working offline and receives files shared
+ * from other apps. Network first, cache as fallback.
+ *
+ * VERSION and FILES are filled in by the build (see vite.config.ts), so the
+ * cache updates by itself on every deploy. Never edit them by hand.
+ */
+const V = 'synly-__VERSION__', S = 'ic-share', A = __FILES__;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(A)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V&&x!==S).map(x=>caches.delete(x)))));self.clients.claim()});
 

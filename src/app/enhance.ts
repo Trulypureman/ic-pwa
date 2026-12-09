@@ -1,6 +1,10 @@
-// app.js — Synly PS motion & UI
-(() => {
-'use strict';
+/**
+ * Small UI touches on top of the features: install button, header progress,
+ * scroll and reveal effects, button feedback, toast colours, connectivity notes.
+ */
+import { onToast, toast } from '../core/toast';
+
+export function init() {
 
 const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
@@ -9,7 +13,7 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } }
 };
-const say = (...a) => { try { if (typeof window.toast === 'function') window.toast(...a); } catch (e) { /* no toast */ } };
+const say = (m) => toast(m);
 const RM = matchMedia('(prefers-reduced-motion: reduce)');
 const motion = () => !RM.matches;
 const doc = document.documentElement;
@@ -164,9 +168,8 @@ stamp.innerHTML = '<span>SAVED</span>';
 document.body.append(stamp);
 const stampT = stamp.firstElementChild;
 let stT = 0;
-if (typeof window.toast === 'function') {
-  const raw = window.toast;
-  window.toast = function (m, a, fn) {
+{
+  onToast((m) => {
     const msg = String(m == null ? '' : m);
     const ok = /saved|sent|zip saved|page added|installed/i.test(msg);
     const err = /wrong|could not|cannot|not supported|please/i.test(msg);
@@ -182,8 +185,7 @@ if (typeof window.toast === 'function') {
       clearTimeout(stT);
       stT = setTimeout(() => stamp.classList.remove('on'), 1600);
     }
-    return raw.apply(this, arguments);
-  };
+  });
 }
 
 /* ---------- view-transition title hand-off ---------- */
@@ -239,4 +241,4 @@ document.addEventListener('click', e => {
 addEventListener('offline', () => say("You're offline — tools still work"));
 addEventListener('online', () => say('Back online'));
 
-})();
+}
