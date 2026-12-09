@@ -112,6 +112,14 @@ Everything runs in the browser on the phone. No server, no upload, no storage of
 
 ## Changelog
 
+### v2.0 (9 Dec 2026): code tidy-up and "Liquid Glass" look
+
+- Same features as v1.3. Browser tests check every feature before each change.
+- Code split into small TypeScript files under `src/` (see Project layout). Built with Vite.
+- GitHub Actions runs the tests and publishes to GitHub Pages.
+- New look: frosted glass header, toast and dialogs, soft cards, spring motion. Motion turns off with the phone's "reduce motion" setting.
+- Steps no longer start faded out. Labels are in normal case instead of capitals.
+
 ### v1.3 (27 Nov 2026) — "Job Ticket" redesign (designed and coded with Kimi K3, integrated and tested by Claude)
 
 - New look: warm paper and black ink, square sheets with hard offset shadows, crop marks, mono print specs, rubber-stamp open/closed badge, CMYK dots; the five stacked old CSS layers replaced by one `app.css`

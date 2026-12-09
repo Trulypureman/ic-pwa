@@ -41,7 +41,7 @@ export function init() {
     const hd = document.createElement('div');
     hd.className = 'home-hd';
     hd.innerHTML =
-      '<h2 class="home-hl">What are we printing today?</h2><p class="home-meta">PARKCITY COMMERCE SQUARE · BINTULU</p>';
+      '<h2 class="home-hl">What are we printing today?</h2><p class="home-meta">Parkcity Commerce Square · Bintulu</p>';
     home.prepend(hd);
 
     const setGo = (id, label) => {
@@ -122,7 +122,7 @@ export function init() {
     for (let i = 0; i < steps.length; i++) {
       if (steps[i].getBoundingClientRect().top <= 100) cur = i + 1;
     }
-    progT.textContent = 'STEP ' + cur + ' / ' + steps.length;
+    progT.textContent = 'Step ' + cur + ' of ' + steps.length;
     progB.style.transform = 'scaleX(' + cur / steps.length + ')';
   };
 
@@ -135,7 +135,6 @@ export function init() {
       tick = false;
       doc.classList.toggle('scrolled', (window.scrollY || 0) > 8);
       updProg();
-      revealVisible();
     });
   };
   addEventListener('scroll', queue, { passive: true });
@@ -149,45 +148,13 @@ export function init() {
   new MutationObserver(queue).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   queue();
 
-  /* ---------- step reveal: .rv → .rv-in (IntersectionObserver, once) ---------- */
-  const io =
-    'IntersectionObserver' in window
-      ? new IntersectionObserver(
-          (es) => {
-            for (const en of es)
-              if (en.isIntersecting) {
-                en.target.classList.add('rv-in');
-                io.unobserve(en.target);
-              }
-          },
-          { threshold: 0.2 },
-        )
-      : null;
-  const tagRv = (s) => {
-    if (s.classList.contains('rv')) return;
-    s.classList.add('rv');
-    if (io && motion()) io.observe(s);
-    else s.classList.add('rv-in');
-  };
-  const scanRv = () => $$('.view > section').forEach(tagRv);
-  /* failsafe (integrator): never leave a step invisible if the observer misses (iframes, odd WebViews) —
-   any step whose top is on screen is revealed; runs on every scroll/navigation tick via queue() */
-  function revealVisible() {
-    const vh = innerHeight || 800;
-    $$('.view:not([hidden]) > .rv:not(.rv-in)').forEach((s) => {
-      if (s.getBoundingClientRect().top < vh * 0.95) s.classList.add('rv-in');
-    });
-  }
-  scanRv();
-  if (main) new MutationObserver(scanRv).observe(main, { childList: true, subtree: true });
-
   /* ---------- .paper data-cap captions ---------- */
   const CAP = {
-    pg: 'A4 · 210 × 297 MM',
-    qg: 'A5 ON A4',
-    kgv: 'A4 · 210 × 297 MM',
-    sp: 'STAMP PREVIEW',
-    tp: 'NAME TAG PREVIEW',
+    pg: 'A4 · 210 × 297 mm',
+    qg: 'A5 on A4',
+    kgv: 'A4 · 210 × 297 mm',
+    sp: 'Stamp preview',
+    tp: 'Name tag preview',
   };
   for (const id in CAP) {
     const c = document.getElementById(id);
@@ -199,7 +166,7 @@ export function init() {
   const setPhCap = () => {
     if (!phPap) return;
     const r = document.querySelector<HTMLInputElement>('input[name=phk]:checked');
-    phPap.dataset.cap = r && r.value === 'A4' ? 'A4' : '4R · 102 × 152 MM';
+    phPap.dataset.cap = r && r.value === 'A4' ? 'A4' : '4R · 102 × 152 mm';
   };
   document.addEventListener('change', (e) => {
     if ((e.target as HTMLInputElement)?.name === 'phk') setPhCap();
@@ -211,7 +178,7 @@ export function init() {
   const stamp = document.createElement('div');
   stamp.className = 'stamp-ok';
   stamp.setAttribute('aria-hidden', 'true');
-  stamp.innerHTML = '<span>SAVED</span>';
+  stamp.innerHTML = '<span>Saved</span>';
   document.body.append(stamp);
   const stampT = stamp.firstElementChild;
   let stT = 0;
@@ -226,7 +193,7 @@ export function init() {
         else if (err) tst.classList.add('t-err');
       }
       if (ok) {
-        stampT.textContent = /sent/i.test(msg) ? 'SENT' : /added/i.test(msg) ? 'ADDED' : 'SAVED';
+        stampT.textContent = /sent/i.test(msg) ? 'Sent' : /added/i.test(msg) ? 'Added' : 'Saved';
         stamp.classList.remove('on');
         void stamp.offsetWidth;
         stamp.classList.add('on');
