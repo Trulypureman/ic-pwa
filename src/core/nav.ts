@@ -72,10 +72,7 @@ function show(v) {
   document.body.classList.toggle('sub', v != 'home');
   $('#back').hidden = v == 'home';
   $('#ttl').textContent = TTL[v] || 'Synly Printing Services';
-  $('#stl').innerHTML =
-    v == 'home'
-      ? 'Synly Trading <span id="egg2" class="amp">&amp;</span> Bookstore S/B'
-      : 'Synly Printing Services';
+  $('#stl').innerHTML = v == 'home' ? 'Synly Trading &amp; Bookstore S/B' : 'Synly Printing Services';
   document.title = TTL[v] ? TTL[v] + ' · Synly PS' : 'Synly Printing Services';
   scrollTo(0, 0);
 }

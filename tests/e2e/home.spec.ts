@@ -42,10 +42,9 @@ test('theme switch is remembered', async ({ app }) => {
   expect(await dark()).toBe(!before);
 });
 
-test('Easter eggs: 15 taps on the logo, 10 taps on "&"', async ({ app }) => {
+test('Easter egg: 15 taps on the logo show the donation QR', async ({ app }) => {
   for (let i = 0; i < 15; i++) await app.locator('#egg').click();
   await expect(app.locator('#cofd')).toBeVisible();
   await app.locator('#cdx').click();
-  for (let i = 0; i < 10; i++) await app.locator('#egg2').click();
-  await expect(app.locator('#eg2')).toBeVisible();
+  await expect(app.locator('#cofd')).toBeHidden();
 });

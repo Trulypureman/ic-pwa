@@ -1788,76 +1788,6 @@ button.wa,
   -webkit-user-select: none;
   cursor: default;
 }
-.amp {
-  display: inline-block;
-  cursor: default;
-  user-select: none;
-  -webkit-user-select: none;
-  touch-action: manipulation;
-}
-#eg2 {
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-  display: grid;
-  place-items: center;
-  padding: 16px;
-  background: rgba(6, 14, 10, 0.72);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-}
-.eg2c {
-  display: grid;
-  justify-items: center;
-  gap: 10px;
-  max-width: 420px;
-}
-.bub {
-  position: relative;
-  padding: 12px 20px;
-  border-radius: 22px;
-  font: 700 20px/26px var(--f-display);
-  text-align: center;
-  color: #10201a;
-  background: #fff;
-  box-shadow: var(--shadow-lift);
-}
-.bub b {
-  color: #138048;
-}
-.bub::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  bottom: -8px;
-  width: 16px;
-  height: 16px;
-  background: #fff;
-  border-radius: 3px;
-  transform: translateX(-50%) rotate(45deg);
-}
-.fig {
-  position: relative;
-  margin: 34px 46px 0 0;
-}
-.fig img {
-  display: block;
-  height: min(54vh, 460px);
-  width: auto;
-}
-/* the arm turns around the shoulder so it can wave */
-.fig .arm {
-  position: absolute;
-  inset: 0;
-  transform-origin: 79.93% 34.14%;
-  transform: rotate(-140deg);
-}
-#eg2 small {
-  font-size: 12px;
-  color: #e9f3ee;
-  opacity: 0.85;
-}
-
 /* ============ 15. CROP & SCAN SCREENS (always dark) ============ */
 #cr,
 #scn {
@@ -2055,27 +1985,11 @@ body.sub #ttl {
     animation-duration: 0.42s;
     animation-timing-function: var(--spring);
   }
-  #egg.pop,
-  .amp.pop {
+  #egg.pop {
     animation: egg 0.35s var(--spring);
   }
   #cofd[open] {
     animation: pop 0.5s var(--spring);
-  }
-  #eg2:not([hidden]) .eg2c {
-    animation: egIn 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) both;
-  }
-  #eg2:not([hidden]) .fig {
-    transform-origin: 50% 100%;
-    animation: egRock 1.6s ease-in-out 0.55s infinite;
-  }
-  #eg2:not([hidden]) .arm {
-    animation:
-      egArmUp 0.5s 0.45s cubic-bezier(0.3, 1.3, 0.5, 1) both,
-      egWave 0.55s ease-in-out 0.95s infinite alternate;
-  }
-  #eg2:not([hidden]) .bub {
-    animation: egBub 0.5s 0.25s cubic-bezier(0.2, 1.6, 0.4, 1) both;
   }
 }
 @keyframes drift {
@@ -2151,43 +2065,6 @@ body.sub #ttl {
   from {
     opacity: 0;
     transform: scale(0.92);
-  }
-}
-@keyframes egIn {
-  from {
-    opacity: 0;
-    transform: translateY(60px) scale(0.4);
-  }
-}
-@keyframes egRock {
-  0%,
-  100% {
-    transform: rotate(-2deg);
-  }
-  50% {
-    transform: rotate(2deg);
-  }
-}
-@keyframes egArmUp {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(-128deg);
-  }
-}
-@keyframes egWave {
-  from {
-    transform: rotate(-128deg);
-  }
-  to {
-    transform: rotate(-156deg);
-  }
-}
-@keyframes egBub {
-  from {
-    opacity: 0;
-    transform: scale(0.5);
   }
 }
 

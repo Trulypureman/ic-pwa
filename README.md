@@ -114,6 +114,10 @@ Everything runs in the browser on the phone. No server, no upload, no storage of
 
 ## Changelog
 
+### v2.1.1 (13 Dec 2026)
+
+- Removed the waving-figure Easter egg (10 taps on "&"). The donation QR (15 taps on the logo) stays.
+
 ### v2.1 (13 Dec 2026): Name Labels and several people in IC Copy
 
 - New **Name Labels** tool for A4 sticker sheets.
