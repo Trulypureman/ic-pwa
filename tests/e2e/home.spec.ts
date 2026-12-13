@@ -1,4 +1,4 @@
-import { test, expect, open } from './fixtures';
+import { test, expect, open, toastText } from './fixtures';
 
 const SERVICES = [
   'stamp',
@@ -42,8 +42,16 @@ test('theme switch is remembered', async ({ app }) => {
   expect(await dark()).toBe(!before);
 });
 
-test('Easter egg: 15 taps on the logo show the donation QR', async ({ app }) => {
-  for (let i = 0; i < 15; i++) await app.locator('#egg').click();
+test('Easter egg: 15 taps on the logo show the donation QR, counting down from the 5th tap', async ({
+  app,
+}) => {
+  for (let i = 0; i < 4; i++) await app.locator('#egg').click();
+  await expect(app.locator('#tst')).not.toHaveClass(/on/);
+  await app.locator('#egg').click();
+  await expect(toastText(app)).toHaveText('10 taps to go');
+  for (let i = 0; i < 9; i++) await app.locator('#egg').click();
+  await expect(toastText(app)).toHaveText('1 tap to go');
+  await app.locator('#egg').click();
   await expect(app.locator('#cofd')).toBeVisible();
   await app.locator('#cdx').click();
   await expect(app.locator('#cofd')).toBeHidden();

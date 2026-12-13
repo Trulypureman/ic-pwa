@@ -1,11 +1,15 @@
 /**
  * Hidden surprise: tap the header logo 15 times to show the donation QR.
+ * From the 5th tap a message counts down the taps left.
  * A pause of over 2 seconds starts the count again.
  */
 import { $ } from '../../core/dom';
+import { toast } from '../../core/toast';
 
 /* ---------- Easter egg: tap the header logo 15 times (a pause of over 2 s starts the count again) ---------- */
 const cd = $('#cofd');
+const TAPS = 15,
+  COUNTDOWN_FROM = 5;
 let eggN = 0,
   eggT = 0;
 
@@ -19,7 +23,9 @@ export function init() {
     g.classList.remove('pop');
     void g.offsetWidth;
     if (eggN >= 10) g.classList.add('pop');
-    if (eggN >= 15) {
+    const left = TAPS - eggN;
+    if (eggN >= COUNTDOWN_FROM && left > 0) toast(`${left} ${left == 1 ? 'tap' : 'taps'} to go`);
+    if (eggN >= TAPS) {
       eggN = 0;
       cd.showModal ? cd.showModal() : cd.setAttribute('open', '');
     }
