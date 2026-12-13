@@ -1,6 +1,18 @@
 import { test, expect, open } from './fixtures';
 
-const SERVICES = ['stamp', 'tag', 'ic', 'photo', 'pdf', 'pdft', 'unlock', 'resize', 'collage', 'qr'];
+const SERVICES = [
+  'stamp',
+  'tag',
+  'ic',
+  'photo',
+  'pdf',
+  'pdft',
+  'unlock',
+  'resize',
+  'collage',
+  'labels',
+  'qr',
+];
 
 test('home lists Booking and Printing utilities, and every service opens', async ({ app }) => {
   await expect(app.getByRole('heading', { name: 'Booking' })).toBeVisible();

@@ -1166,6 +1166,29 @@ button.wa,
 .slot.add {
   height: 120px;
 }
+/* IC Copy: people 2-4 */
+#ic1 {
+  margin-top: 0;
+}
+.icp {
+  margin-top: 14px;
+}
+.icph {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 2px 8px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.icph .lnk {
+  padding: 4px 2px;
+  color: var(--danger);
+  font-size: 13px;
+}
+#ba {
+  margin-top: 6px;
+}
 /* page thumbnails (To PDF) */
 .pl {
   display: grid;
@@ -1407,7 +1430,8 @@ button.wa,
 #kgv,
 #sp,
 #tp,
-#phcv {
+#phcv,
+#lbc {
   display: block;
   width: 100%;
   height: auto;
@@ -1419,7 +1443,8 @@ button.wa,
 }
 #pg,
 #qg,
-#kgv {
+#kgv,
+#lbc {
   aspect-ratio: 210 / 297;
 }
 .phv {

@@ -15,6 +15,30 @@ test('IC Copy: front and back, watermark, save PDF', async ({ app }) => {
   expect(await download(app, '#bp')).toMatch(/^IC-\d{4}-\d\d-\d\d\.pdf$/);
 });
 
+test('IC Copy: several people on one A4, remove one, clear all', async ({ app }) => {
+  await open(app, 'ic');
+  await app.locator('#ba').click();
+  await app.locator('#ba').click();
+  await expect(app.locator('#ic1')).toBeVisible();
+  for (const slot of ['#s0', '#s1', '#s2', '#s3', '#s4', '#s5']) {
+    await app.locator(`${slot} input`).setInputFiles(fixture('card.jpg'));
+    await expect(app.locator('#cr')).toBeVisible();
+    await app.locator('#ok').click();
+    await expect(app.locator('#cr')).toBeHidden();
+  }
+  await expect(app.locator('#s5')).toHaveClass(/has/);
+  await app.locator('#sc').fill('130');
+  await expect(app.locator('#sch')).toBeVisible();
+  await app.locator('[data-rm="1"]').click();
+  await expect(app.locator('#s5')).toHaveCount(0);
+  await expect(app.locator('#s3')).toHaveClass(/has/);
+  expect(await download(app, '#bp')).toMatch(/^IC-\d{4}-\d\d-\d\d\.pdf$/);
+  app.once('dialog', (d) => d.accept());
+  await app.locator('#br').click();
+  await expect(app.locator('#s2')).toHaveCount(0);
+  await expect(app.locator('#ic1')).toBeHidden();
+});
+
 test('A5 QR Poster: image to A5 PDF', async ({ app }) => {
   await open(app, 'qr');
   await app.locator('#q0 input').setInputFiles(fixture('poster.png'));

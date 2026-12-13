@@ -10,12 +10,13 @@ Customers send IC or driving licence screenshots to the shop phone. Printing the
 
 ## Features
 
-- Home screen in two groups: **Booking** (Stamp Booking, Name Tag) as featured cards, and **Printing utilities** (IC Copy, Passport Photo, To PDF, PDF Tools, Unlock PDF, Resize Photo, Collage, A5 QR Poster) as a compact grid; small **About us** and **Contact us** buttons at the top right and an open/closed status pill
+- Home screen in two groups: **Booking** (Stamp Booking, Name Tag) as featured cards, and **Printing utilities** (IC Copy, Passport Photo, To PDF, PDF Tools, Unlock PDF, Resize Photo, Collage, Name Labels, A5 QR Poster) as a compact grid; small **About us** and **Contact us** buttons at the top right and an open/closed status pill
 
 - Pick Depan and Belakang screenshots (PNG, JPG, WebP; HEIC only where the browser supports it)
 - Free crop box for both IC and A5 QR: drag corners or edges to resize, drag inside to move, pinch or slide to zoom. Optional "Lock card shape" for IC (the cropped IC area is fitted to the 85.6 × 54 mm card)
 - Rotate left or right if the screenshot is the wrong way round
 - Both cards centred on A4 at real size
+- **Several people on one page**: "+ Add another person" adds up to 4 people (8 cards) on one A4, each person's front above their back. Sharing more than 2 photos adds people automatically. Size is capped at 110% so everything fits
 - Rounded corners (3.18 mm radius), optional border, optional grayscale
 - JPN-style watermark band ("palang") across the top-left corner of each card with editable text, e.g. FOR BANK ACCOUNT PURPOSE ONLY (on by default, remembered)
 - Size % setting for print calibration (all options saved on the device)
@@ -27,6 +28,7 @@ Customers send IC or driving licence screenshots to the shop phone. Printing the
 - **Stamp Booking** (on the shop device; several stamps per order with “+ Add another stamp”, each editable or removable, one PDF page per stamp under one order number): customer chooses Rectangle (up to 8 lines, max 7 × 2.5 cm), Combination (round seal beside text lines, size per model, seal left or right, seal size slider 80–130%) or Rectangle ( max 7 × 2.5 cm, 0.5 cm kept clear each side) or Round (max 6 cm across, double outer ring, optional inner circle, text around the edge or top + bottom, star, up to 3 centre lines; styled after the shop's own stamps), Regular or Self-ink, Blue or Black ink, types the text (optional when a sample is attached), adds an optional order remark, can attach photos or PDFs of an existing stamp (photos can be cropped and are printed on the order sheet), and sees a live preview in that ink colour. Cashier fills in their name and the model and taps Submit to create a one-page A4 PDF (details incl. ink colour and cashier, text, stamp at actual/maximum size with an enlargement when there is room, customer sample photos, signature lines) named with a random order number (e.g. `STMP483920.pdf`); then Send via WhatsApp or Save to Downloads, after which the form clears for the next order
 - **Name Tag** booking (on the shop device): Engraved (Option 1: 7 × 2.2 cm, Option 2: 7 × 1.7 cm, Option 3: 6.5 × 2 cm; sizes shown only on the cashier PDF) or Epoxy with logo (Sarawak or Malaysia emblem; 7.5 × 2.5 cm; emblem images in `emblems/`), one line up to 10 letters plus an optional second line (not recommended), Pin / Magnet / Special pin, live preview. Cashier enters their name and taps Submit to create an A4 B&W PDF named with a random order number (e.g. `NTAGS275184.pdf`); then Send via WhatsApp or Save to Downloads, after which the form clears for the next order
 - **Unlock PDF** (customers and staff): add many PDFs, type the password once, Unlock all. Each file shows Unlocked / Not locked / Wrong password; a file with a different password gets its own password box and Retry. Print-only locked files unlock without a password. Reorder, then **Merge & Share** (one PDF for the printer), Merge & Save, Send to Synly on WhatsApp, Save each, or Save all (ZIP). Runs on the phone with qpdf (WebAssembly), works offline; passwords are never saved and are cleared when leaving the page, on New batch, or after 5 minutes idle
+- **Name Labels**: name plus optional class and school, repeated on every label of an A4 sticker sheet (14, 21, 24, 40 or 65 labels, common Avery-style sizes). Black, blue or red text, optional border, skip used labels on a part-used sheet, and a printer shift (±4 mm) with a sticker-outline test print. Style is remembered; names are not. Print at 100%
 - **Collage**: 2 or more photos (up to 20) arranged automatically on one A4 page, portrait or landscape. Reorder, crop, fit whole photos or fill boxes, gap and thin border options. Save PDF, Share, Save JPEG or Print
 - **Passport Photo**: camera or gallery photo, cropped to Passport 35 × 50 mm (Malaysia), Visa 35 × 45 mm, Small ID 25 × 32 mm or 2 × 2 inch with a head-position guide and a plain-background check; fills 4R photo paper (exact 4 × 6 in PDF) or A4, optional cut lines and copy count; Save PDF / JPEG, Share, Print at the right paper size
 - **Resize Photo**: shrinks photos to 100 KB, 200 KB, 500 KB, 1 MB or a custom limit (1 KB = 1000 bytes, so portals never reject them), optional max width; best JPEG quality under the limit; Save, Share or ZIP
@@ -111,6 +113,11 @@ On the phone, the app updates itself: a "new version is ready" message appears; 
 Everything runs in the browser on the phone. No server, no upload, no storage of customer images. Handle printed and shared copies of IC carefully.
 
 ## Changelog
+
+### v2.1 (13 Dec 2026): Name Labels and several people in IC Copy
+
+- New **Name Labels** tool for A4 sticker sheets.
+- **IC Copy** fits up to 4 people on one A4 page.
 
 ### v2.0 (9 Dec 2026): code tidy-up and "Liquid Glass" look
 

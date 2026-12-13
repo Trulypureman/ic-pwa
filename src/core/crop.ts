@@ -77,7 +77,7 @@ function layout() {
   cx.setTransform(d, 0, 0, d, 0, 0);
   F = { W, H };
 }
-const lock = () => cur === 'h' || ((cur === 0 || cur === 1) && $('#lk').checked),
+const lock = () => cur === 'h' || (typeof cur === 'number' && $('#lk').checked),
   cR = () => targets.get(cur)?.ratio?.() ?? R;
 function ratioBox() {
   const R = cR();
@@ -97,7 +97,7 @@ export function openCrop(i: string | number, im: HTMLCanvasElement, st?: CropBox
   cur = i;
   img = im;
   $('#ct').textContent = 'Crop ' + targets.get(i).title();
-  $('#lkw').hidden = !(i === 0 || i === 1);
+  $('#lkw').hidden = typeof i !== 'number'; // IC card slots are numbered
   if (cr.hidden) {
     cr.hidden = false;
     history.pushState({ crop: 1 }, '');

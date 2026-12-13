@@ -26,6 +26,7 @@ import { init as easter_eggs } from './features/home/easter-eggs';
 import { init as start } from './app/start';
 import { init as enhance } from './app/enhance';
 import { init as qrMaker } from './features/qr-poster/qr-maker';
+import { init as labels } from './features/labels/labels';
 
 ic_copy();
 incoming();
@@ -47,3 +48,4 @@ easter_eggs();
 start();
 enhance();
 qrMaker();
+labels(); // added in v2.1, after the original start-up order

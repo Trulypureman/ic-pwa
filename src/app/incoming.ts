@@ -6,7 +6,7 @@
 import { isPdfF } from '../core/files';
 import { go, lastSvc, mode } from '../core/nav';
 import { kadd } from '../features/collage/collage';
-import { cards, enqueue, render, src, thumbs } from '../features/ic-copy/ic-copy';
+import { clearAll, enqueue, render } from '../features/ic-copy/ic-copy';
 import { phAdd } from '../features/passport/passport';
 import { ptAdd } from '../features/pdf-tools/pdf-tools';
 import { qload } from '../features/qr-poster/qr-poster';
@@ -61,9 +61,7 @@ export async function takeShared() {
       else if (mode == 'qr') qload(fs);
       else if (mode == 'pdf') padd(fs);
       else {
-        cards.fill(null);
-        src.fill(null);
-        thumbs();
+        clearAll();
         render();
         enqueue(fs);
       }
