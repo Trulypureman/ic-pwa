@@ -1204,6 +1204,35 @@ button.wa,
 #stfr {
   margin-top: 6px;
 }
+.sdk {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.sdn {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-height: 84px;
+  padding: 12px;
+  border-radius: var(--r-md);
+  text-align: left;
+}
+.sdn b {
+  font: 700 26px/30px var(--f-display);
+  font-variant-numeric: tabular-nums;
+  color: var(--brand);
+}
+.sdn small {
+  font-size: 12px;
+  line-height: 15px;
+  font-weight: 400;
+  color: var(--ink-2);
+}
+#strs {
+  color: var(--danger);
+}
 .ol {
   display: grid;
   gap: 10px;

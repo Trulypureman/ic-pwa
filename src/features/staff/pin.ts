@@ -1,9 +1,9 @@
 /**
- * Staff PIN and the unlocked session.
+ * Staff code (stored as a salted hash; called PIN in code) and the unlocked session.
  *
- * The PIN only keeps staff screens out of customers' sight on a shared phone.
+ * The code only keeps staff screens out of customers' sight on a shared phone.
  * It is not real security: the app's code is public. Only a salted hash of the
- * PIN is stored. Unlocking lasts until 1 hour without a tap, or until the app
+ * code is stored. Unlocking lasts until 1 hour without a tap, or until the app
  * is closed (the session lives in memory only).
  */
 import { shouldLock } from './order-book';

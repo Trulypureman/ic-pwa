@@ -4,21 +4,21 @@ Shop words, and the short names the code uses for them.
 
 ## Shop words
 
-| Word                     | Meaning                                                                                             |
-| ------------------------ | --------------------------------------------------------------------------------------------------- |
-| IC / MyKad               | Malaysian identity card. Customers send photos of the front (Depan) and back (Belakang).            |
-| JPN watermark ("palang") | The slanted band across an IC copy saying what the copy is for, e.g. FOR BANK ACCOUNT PURPOSE ONLY. |
-| DuitNow QR               | Malaysian payment QR that merchants print as a poster.                                              |
-| 2-in-1                   | Printer setting that shrinks two pages onto one sheet. Must be off for our pages.                   |
-| 4R                       | 4 × 6 inch photo paper (102 × 152 mm).                                                              |
-| Self-ink                 | Stamp with built-in ink pad (as opposed to Regular, used with a pad).                               |
-| Combination stamp        | Round seal beside rectangular text lines, on one stamp.                                             |
-| Engraved / Epoxy         | The two name tag types. Epoxy has a Sarawak or Malaysia emblem.                                     |
-| Cashier                  | Staff member who checks a booking and submits the order PDF.                                        |
-| Sticker sheet            | A4 sheet of peel-off labels; we support 14, 21, 24, 40 and 65 per sheet (`labels/sheets.ts`).       |
-| Staff mode               | PIN-locked tools on a shop phone; opened by holding the logo (`features/staff/`).                   |
-| Order book               | The orders kept on one staff phone: Received → Ready → Collected. Shared between phones as a file.  |
-| Order number             | STMP + 6 digits (stamps) or NTAGS + 6 digits (name tags). Never reused on the same phone.           |
+| Word                     | Meaning                                                                                               |
+| ------------------------ | ----------------------------------------------------------------------------------------------------- |
+| IC / MyKad               | Malaysian identity card. Customers send photos of the front (Depan) and back (Belakang).              |
+| JPN watermark ("palang") | The slanted band across an IC copy saying what the copy is for, e.g. FOR BANK ACCOUNT PURPOSE ONLY.   |
+| DuitNow QR               | Malaysian payment QR that merchants print as a poster.                                                |
+| 2-in-1                   | Printer setting that shrinks two pages onto one sheet. Must be off for our pages.                     |
+| 4R                       | 4 × 6 inch photo paper (102 × 152 mm).                                                                |
+| Self-ink                 | Stamp with built-in ink pad (as opposed to Regular, used with a pad).                                 |
+| Combination stamp        | Round seal beside rectangular text lines, on one stamp.                                               |
+| Engraved / Epoxy         | The two name tag types. Epoxy has a Sarawak or Malaysia emblem.                                       |
+| Cashier                  | Staff member who checks a booking and submits the order PDF.                                          |
+| Sticker sheet            | A4 sheet of peel-off labels; we support 14, 21, 24, 40 and 65 per sheet (`labels/sheets.ts`).         |
+| Staff dashboard          | Staff-only screen opened by holding the logo + staff code; tiles for staff tools (`features/staff/`). |
+| Orders (staff)           | Bookings kept on one staff phone: Received → Ready → Collected. Shared between phones as a file.      |
+| Order number             | STMP + 6 digits (stamps) or NTAGS + 6 digits (name tags). Never reused on the same phone.             |
 
 ## Short names in code
 

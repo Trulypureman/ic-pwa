@@ -15,9 +15,6 @@
 <main>
 <div class="view" id="vHome">
 <button class="hstat" data-go="contact"><span class="dot"></span><span id="hst">Opening hours</span></button>
-<div class="hgrp" id="hStaff" hidden><div class="hgh"><h2>Staff</h2><p>Only on this phone</p></div>
-<div class="ut"><button class="utc" data-go="staff"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><b>Order book</b><small id="hsc">Orders on this phone</small></button>
-<button class="utc" id="hlock"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><b>Lock</b><small>Hide staff tools</small></button></div></div>
 <div class="hgrp"><div class="hgh"><h2>Booking</h2><p>Custom items made by our shop</p></div>
 <div class="bk">
 <button class="bkc" data-go="stamp"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 12V9.5a2.5 2.5 0 1 1 5 0V12"/><path d="M5 12h14a1 1 0 0 1 1 1v3H4v-3a1 1 0 0 1 1-1zM6 20h12"/></svg></span><b>Stamp Booking</b><small>Rectangle, round or combination stamps. Design, preview and order.</small><span class="go">Book now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
@@ -141,7 +138,7 @@
 <section class="cash"><h2><i>7</i>For cashier</h2><div class="tx">
 <div id="sml" class="tx"></div>
 <label class="fn" style="margin:0"><span id="sml0">Model</span><input id="sm" maxlength="40" placeholder="e.g. Shiny S-844"></label>
-<label class="fn" style="margin:0">Cashier name<input id="scs" maxlength="40" placeholder="Cashier name" data-cashier></label>
+<label class="fn" style="margin:0">Cashier name<input id="scs" maxlength="40" placeholder="Cashier name"></label>
 <label class="fn" style="margin:0">Series number<span class="ono" id="ssn">STMP····</span></label></div>
 <button class="p" id="sb" style="width:100%;margin-top:14px">Submit &amp; create PDF</button>
 <div id="sr" hidden><p class="hint" id="srt"></p><button class="wa" id="sshare" style="width:100%;margin-top:10px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;vertical-align:-3px;margin-right:6px"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.7z"/></svg>Send via WhatsApp</button><button id="ssave" style="width:100%;margin-top:10px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;vertical-align:-3px;margin-right:6px"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Save to Downloads</button>
@@ -171,9 +168,19 @@
 <div class="row"><button id="lbj" disabled>Save JPEG</button><button id="lbt" disabled>Print</button></div></section>
 </div>
 <div class="view" id="vStaff" hidden>
-<p class="lead">Stamp and name tag orders made on this phone, plus any you import. Customers can't see this screen.</p>
-<section><h2>Cashier</h2><label class="fn" style="margin-top:0">Your name, filled in on new orders<input id="stcn" maxlength="40" autocomplete="off" placeholder="e.g. Ana"></label>
-<button id="stlk" style="width:100%;margin-top:12px">Lock staff mode</button></section>
+<p class="lead">Shop tools, shared by all staff. Customers can't open this screen.</p>
+<div class="sdk">
+<button class="sdn" data-filter="received"><b id="sd1">0</b><small>To do</small></button>
+<button class="sdn" data-filter="ready"><b id="sd2">0</b><small>Ready for pickup</small></button>
+<button class="sdn" data-filter="all"><b id="sd3">0</b><small>New today</small></button>
+</div>
+<section><h2>Manage</h2><div class="ut" id="sdm"></div></section>
+<section><h2>This phone</h2>
+<div class="row"><button id="stchg">Change staff code</button><button class="p" id="stlk">Lock</button></div>
+<button class="lnk" id="strs" style="margin-top:8px">Reset staff mode on this phone</button>
+<p class="hint">Each phone keeps its own orders. Use Share and Import in Orders to pass them between staff phones.</p></section>
+</div>
+<div class="view" id="vOrders" hidden>
 <section><h2>Orders <span class="st ok" id="stc"></span></h2>
 <label class="fn" style="margin-top:0">Search<input id="stq" type="search" placeholder="Order number, name or phone" autocomplete="off"></label>
 <div class="opt" role="radiogroup" aria-label="Show orders" style="margin-top:12px"><label class="chip"><input type="radio" name="stfl" value="all" checked>All</label><label class="chip"><input type="radio" name="stfl" value="received">Received</label><label class="chip"><input type="radio" name="stfl" value="ready">Ready</label><label class="chip"><input type="radio" name="stfl" value="collected">Collected</label></div>
@@ -214,7 +221,7 @@
 <section><h2><i>6</i>Your details</h2><div class="tx">
 <input id="tcn" maxlength="60" placeholder="Your name" autocomplete="name"><input id="tct" maxlength="20" placeholder="Phone number" inputmode="tel" autocomplete="tel"></div></section>
 <section class="cash"><h2><i>7</i>For cashier</h2><div class="tx">
-<label class="fn" style="margin:0">Cashier name<input id="tcs" maxlength="40" placeholder="Cashier name" data-cashier></label>
+<label class="fn" style="margin:0">Cashier name<input id="tcs" maxlength="40" placeholder="Cashier name"></label>
 <label class="fn" style="margin:0">Series number<span class="ono" id="tsn">NTAGS····</span></label></div>
 <button class="p" id="tb" style="width:100%;margin-top:14px">Submit &amp; create PDF</button>
 <div id="tr" hidden><p class="hint" id="trt"></p><button class="wa" id="tshare" style="width:100%;margin-top:10px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;vertical-align:-3px;margin-right:6px"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.7z"/></svg>Send via WhatsApp</button><button id="tsave" style="width:100%;margin-top:10px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;vertical-align:-3px;margin-right:6px"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Save to Downloads</button>
@@ -326,11 +333,12 @@
 <div class="row"><button id="scr">Rotate</button><button id="scx">Cancel</button><button class="p" id="scok">Add page</button></div></div></div>
 <div id="bz" hidden role="alert" aria-live="assertive"><div><i></i><span>Converting…</span></div></div>
 <dialog id="stf" aria-labelledby="stft"><h3 id="stft">Staff mode</h3><p class="hint" id="stfm"></p>
-<form id="stff"><label class="fn">PIN<input id="stp1" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off"></label>
-<label class="fn" id="stp2w">Type the PIN again<input id="stp2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off"></label>
+<form id="stff"><label class="fn" id="stp0w">Current staff code<input id="stp0" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off"></label>
+<label class="fn"><span id="stp1l">Staff code</span><input id="stp1" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off"></label>
+<label class="fn" id="stp2w">Type the new code again<input id="stp2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off"></label>
 <p class="hint" id="stfe" role="alert"></p>
 <div class="row" style="margin-top:14px"><button type="button" id="stfx">Cancel</button><button class="p" id="stfo" type="submit">Unlock</button></div></form>
-<button class="lnk" id="stfr">Forgot PIN? Reset staff mode</button></dialog>
+<button class="lnk" id="stfr">Forgot the code? Reset staff mode</button></dialog>
 <dialog id="cofd" aria-labelledby="cdt"><h3 id="cdt">&#129370; Hey, you found an Easter egg!<br>Belanja sikit boleh? Hehe</h3>
 <img src="donate-qr.png" alt="DuitNow QR" width="625" height="679">
 <p>Scan with any banking or e-wallet app (DuitNow). Thank you for your support!</p>
