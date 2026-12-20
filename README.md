@@ -37,6 +37,7 @@ Customers send IC or driving licence screenshots to the shop phone. Printing the
 - **Staff dashboard** (shop phones only): hold the header logo for about a second and enter the staff code (4–6 digits, chosen the first time; use the same code on every shop phone). The dashboard is shared by all staff: numbers for To do, Ready for pickup and New today, a tile per staff tool, and Change staff code / Lock / Reset for that phone. Locks after 1 hour idle and when the app restarts.
   - **Orders**: every stamp and name tag order submitted on that phone, status Received / Ready / Collected, search by order number, name or phone, filter by status. Phones do not sync: **Share all orders** sends a file to the staff WhatsApp group and **Import** on another phone adds it (duplicates skipped, newer status wins). Collected orders are removed after 90 days.
   - New staff tools plug into the dashboard; see `src/features/staff/sections.ts`.
+  - Parked idea: the POS PC as a staff server for live sync, see `docs/future/pos-pc-staff-server.md`
   - The code hides staff tools from customers; it is not strong security (see `docs/adr/0004-staff-order-book.md`)
 - Works offline once installed; nothing is uploaded or stored
 
