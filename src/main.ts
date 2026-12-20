@@ -27,11 +27,13 @@ import { init as start } from './app/start';
 import { init as enhance } from './app/enhance';
 import { init as qrMaker } from './features/qr-poster/qr-maker';
 import { init as labels } from './features/labels/labels';
+import { init as staff } from './features/staff/staff';
 
 ic_copy();
 incoming();
 crop();
 qr_poster();
+staff(); // before nav(), so a #staff link already needs the PIN
 nav();
 to_pdf();
 hours();

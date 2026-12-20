@@ -16,6 +16,8 @@ Shop words, and the short names the code uses for them.
 | Engraved / Epoxy         | The two name tag types. Epoxy has a Sarawak or Malaysia emblem.                                     |
 | Cashier                  | Staff member who checks a booking and submits the order PDF.                                        |
 | Sticker sheet            | A4 sheet of peel-off labels; we support 14, 21, 24, 40 and 65 per sheet (`labels/sheets.ts`).       |
+| Staff mode               | PIN-locked tools on a shop phone; opened by holding the logo (`features/staff/`).                   |
+| Order book               | The orders kept on one staff phone: Received → Ready → Collected. Shared between phones as a file.  |
 | Order number             | STMP + 6 digits (stamps) or NTAGS + 6 digits (name tags). Never reused on the same phone.           |
 
 ## Short names in code

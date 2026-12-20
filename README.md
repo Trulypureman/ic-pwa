@@ -34,6 +34,7 @@ Customers send IC or driving licence screenshots to the shop phone. Printing the
 - **Resize Photo**: shrinks photos to 100 KB, 200 KB, 500 KB, 1 MB or a custom limit (1 KB = 1000 bytes, so portals never reject them), optional max width; best JPEG quality under the limit; Save, Share or ZIP
 - **PDF Tools**: merge, pick / reorder pages ("1-3, 5"), delete pages, rotate, split into single pages (ZIP) and compress, all on the phone with qpdf; several files are joined first; locked PDFs are sent to Unlock PDF
 - **Scan** (in To PDF): take a photo of a document, drag the 4 corners, and it is straightened and cleaned (Colour, Grey or Black & white), snapping to A4 proportions when close; each scan becomes a PDF page
+- **Staff mode** (shop phones only): hold the header logo for about a second and enter a 4–6 digit PIN (set the first time). Shows a **Staff** group on Home with the **Order book**: every stamp and name tag order submitted on that phone, with status Received / Ready / Collected, search by order number, name or phone, and the cashier name filled in automatically. Phones do not sync: **Share all orders** sends a file to the staff WhatsApp group and **Import** on another phone adds it (duplicates skipped, newer status wins). Locks after 1 hour idle and when the app restarts; collected orders are removed after 90 days; "Forgot PIN? Reset staff mode" wipes that phone's PIN and orders. The PIN hides staff tools from customers; it is not strong security (see `docs/adr/0004-staff-order-book.md`)
 - Works offline once installed; nothing is uploaded or stored
 
 ## Project layout
@@ -113,6 +114,10 @@ On the phone, the app updates itself: a "new version is ready" message appears; 
 Everything runs in the browser on the phone. No server, no upload, no storage of customer images. Handle printed and shared copies of IC carefully.
 
 ## Changelog
+
+### v2.2 (20 Dec 2026): Staff mode and order book
+
+- Hold the logo to open staff mode (PIN). Order book for stamp and name tag orders, with status, search, and share / import between staff phones.
 
 ### v2.1.1 (13 Dec 2026)
 

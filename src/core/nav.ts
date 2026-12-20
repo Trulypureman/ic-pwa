@@ -13,6 +13,7 @@ const VIEWS = {
     pdf: 'mPDF',
     stamp: 'vStamp',
     tag: 'vTag',
+    staff: 'vStaff',
     labels: 'vLbl',
     unlock: 'vUnl',
     collage: 'vCol',
@@ -28,6 +29,7 @@ const VIEWS = {
     pdf: 'To PDF',
     stamp: 'Stamp Booking',
     tag: 'Name Tag',
+    staff: 'Order book',
     labels: 'Name Labels',
     unlock: 'Unlock PDF',
     collage: 'Collage',
@@ -53,7 +55,19 @@ export const lastSvc = () => {
     return 'ic';
   }
 };
+const guards = new Map<string, () => boolean>();
+/**
+ * Only open `view` when `allow()` returns true; otherwise stay on Home.
+ * Staff mode uses it so the order book needs the PIN, even from a link or reload.
+ */
+export function guardView(view: string, allow: () => boolean): void {
+  guards.set(view, allow);
+}
 function show(v) {
+  if (guards.has(v) && !guards.get(v)!()) {
+    history.replaceState(null, '', location.pathname + location.search);
+    v = 'home';
+  }
   if (view && view !== v) leaveListeners.get(view)?.();
   view = v;
   mode = /^(ic|qr|pdf|unlock|collage|photo|resize|pdft)$/.test(v) ? v : 'home';
@@ -81,7 +95,10 @@ function nav(v, anim = true) {
   const dir = v == 'home' ? 'back' : 'fwd';
   if (anim && document.startViewTransition && !still.matches) {
     document.documentElement.dataset.dir = dir;
-    document.startViewTransition(() => show(v));
+    const t = document.startViewTransition(() => show(v));
+    // a second tap mid-slide cancels the animation; the screen still changes
+    t.ready.catch(() => {});
+    t.finished.catch(() => {});
   } else show(v);
 }
 export function go(v) {

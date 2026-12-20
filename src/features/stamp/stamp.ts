@@ -9,7 +9,8 @@ import { MM, PH, PW } from '../../core/constants';
 import { openCrop, type CropBox } from '../../core/crop';
 import { $, closest, rv, sck, sv } from '../../core/dom';
 import { kb } from '../../core/files';
-import { readImg, toBlob } from '../../core/image';
+import { readImg, thumb, toBlob } from '../../core/image';
+import { orderCreated } from '../../core/orders';
 import { nextOrder, nxT, saveAll, waSend } from '../../core/output';
 import { A4H, A4W, buildPdf } from '../../core/pdf';
 import { markSer, newSer } from '../../core/serial';
@@ -592,6 +593,14 @@ export const SF = ['r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 'r8', 'c1', 'c2', '
   SR = ['ss', 'sk', 'sc2'],
   SO = [];
 let sEdit = -1;
+/** One line for the staff order book, e.g. "Rectangle · Self-ink · Blue ink · model S-844 · SYNLY TRADING". */
+function stampLine(o) {
+  const shape = { rect: 'Rectangle', round: 'Round', combo: 'Combination' }[o.r.ss] || o.r.ss,
+    text = SF.map((k) => (o.v[k] || '').trim()).find(Boolean);
+  return [shape, o.r.sk, o.r.sc2 + ' ink', o.model && 'model ' + o.model, text || 'from sample']
+    .filter(Boolean)
+    .join(' · ');
+}
 function sSnap() {
   const o: Record<string, any> = {
     v: {},
@@ -930,6 +939,16 @@ export function init() {
     sFile = new File([buildPdf(pages)], no + '.pdf', { type: 'application/pdf' });
     sOther = other;
     markSer(no);
+    orderCreated({
+      no,
+      kind: 'stamp',
+      at: Date.now(),
+      name: sv('sn'),
+      phone: sv('st'),
+      cashier: sv('scs'),
+      summary: items.map((o, i) => (n > 1 ? i + 1 + '. ' : '') + stampLine(o)).join('\n'),
+      thumb: thumb($('#sp')),
+    });
     $('#sr').hidden = false;
     $('#srt').textContent =
       sFile.name +

@@ -1189,6 +1189,115 @@ button.wa,
 #ba {
   margin-top: 6px;
 }
+/* staff PIN dialog and order book */
+#stf {
+  width: min(360px, calc(100vw - 32px));
+}
+#stf .hint {
+  margin: 0;
+}
+#stfe {
+  min-height: 19px;
+  margin-top: 8px;
+  color: var(--danger);
+}
+#stfr {
+  margin-top: 6px;
+}
+.ol {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+.ol:empty {
+  display: none;
+}
+.oc {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--r-md);
+  background: var(--card-2);
+  border: 1px solid var(--line);
+}
+.oc > img {
+  width: 64px;
+  height: 64px;
+  flex: none;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+.ob {
+  flex: 1;
+  min-width: 0;
+}
+.ot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ot b {
+  font: 500 14px/20px var(--f-mono);
+}
+.st.received {
+  color: var(--ink-2);
+}
+.st.ready {
+  color: var(--brand);
+  background: var(--brand-soft);
+}
+.st.collected {
+  color: var(--ink-3);
+}
+.ob small {
+  display: block;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.ow {
+  margin: 6px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.os {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink-2);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.oss {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 10px;
+}
+.oss button,
+.oa button {
+  min-height: 36px;
+  padding: 6px 8px;
+  font-size: 13px;
+  box-shadow: none;
+}
+.oss button[aria-pressed='true'] {
+  color: var(--brand-ink);
+  border-color: var(--brand);
+  background: var(--brand);
+}
+.oa {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+}
+.oa .lnk {
+  color: var(--danger);
+}
 /* page thumbnails (To PDF) */
 .pl {
   display: grid;
@@ -1742,7 +1851,8 @@ button.wa,
   font-weight: 700;
 }
 /* donation dialog (logo Easter egg) */
-#cofd {
+#cofd,
+#stf {
   max-width: min(360px, calc(100vw - 32px));
   padding: 18px;
   color: var(--ink);
@@ -1753,12 +1863,14 @@ button.wa,
   backdrop-filter: var(--blur);
   box-shadow: var(--shadow-lift);
 }
-#cofd::backdrop {
+#cofd::backdrop,
+#stf::backdrop {
   background: rgba(6, 14, 10, 0.5);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
 }
-#cofd h3 {
+#cofd h3,
+#stf h3 {
   margin: 0 0 10px;
   font-size: 18px;
   text-align: center;
@@ -1783,6 +1895,7 @@ button.wa,
   min-height: 44px;
 }
 #egg {
+  -webkit-touch-callout: none;
   touch-action: manipulation;
   user-select: none;
   -webkit-user-select: none;
@@ -1988,7 +2101,8 @@ body.sub #ttl {
   #egg.pop {
     animation: egg 0.35s var(--spring);
   }
-  #cofd[open] {
+  #cofd[open],
+  #stf[open] {
     animation: pop 0.5s var(--spring);
   }
 }

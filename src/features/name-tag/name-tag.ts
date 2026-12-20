@@ -6,7 +6,8 @@ import { state } from '../../core/state';
 import { job } from '../../core/busy';
 import { MM, PH, PW } from '../../core/constants';
 import { $, rv, sv } from '../../core/dom';
-import { gray, toBlob } from '../../core/image';
+import { gray, thumb, toBlob } from '../../core/image';
+import { orderCreated } from '../../core/orders';
 import { nextOrder, nxT, saveAll, waSend } from '../../core/output';
 import { A4H, A4W, buildPdf } from '../../core/pdf';
 import { markSer, newSer } from '../../core/serial';
@@ -298,6 +299,23 @@ export function init() {
       { type: 'application/pdf' },
     );
     markSer(no);
+    orderCreated({
+      no,
+      kind: 'tag',
+      at: Date.now(),
+      name: sv('tcn'),
+      phone: sv('tct'),
+      cashier: sv('tcs'),
+      summary: [
+        rv('tt'),
+        rv('tt') == 'Epoxy' && rv('te') + ' emblem',
+        rv('ta'),
+        '"' + [tName(), tName2()].filter(Boolean).join(' / ') + '"',
+      ]
+        .filter(Boolean)
+        .join(' · '),
+      thumb: thumb($('#tp')),
+    });
     $('#tr').hidden = false;
     $('#trt').textContent = tFile.name + ' is ready. Send it on WhatsApp or save it to Downloads.';
     toast(tFile.name + ' ready');
