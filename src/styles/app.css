@@ -1602,6 +1602,30 @@ button.wa,
   flex: 1;
 }
 
+/* Name Tag: optional 3D view */
+.t3 {
+  height: clamp(200px, 56vw, 300px);
+  margin-top: 12px;
+  border-radius: var(--r-md);
+  background: radial-gradient(
+    120% 90% at 50% 20%,
+    color-mix(in srgb, var(--card) 70%, #fff 30%),
+    var(--card-2)
+  );
+  border: 1px solid var(--glass-edge);
+  overflow: hidden;
+}
+#t3c {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+#t3c:active {
+  cursor: grabbing;
+}
+
 /* ============ 12. QR ============ */
 .qrm .qrbox {
   display: grid;

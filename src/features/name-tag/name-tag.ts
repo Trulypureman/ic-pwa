@@ -13,6 +13,8 @@ import { A4H, A4W, buildPdf } from '../../core/pdf';
 import { markSer, newSer } from '../../core/serial';
 import { toast } from '../../core/toast';
 import { onRefresh } from '../../core/refresh';
+import { onLeaveView } from '../../core/nav';
+import { type Tag3D, canShow3d, open3d } from './tag-3d';
 
 /* ---------- Name tag booking: design + preview, cashier submits a B&W PDF (NTAGS + last 4 digits of phone) ---------- */
 // sizes in mm
@@ -153,6 +155,44 @@ function tPreview() {
     : `Epoxy with ${rv('te')} emblem. Colours are a guide only.`;
   $('#tsn').textContent = tId;
   $('#tb').disabled = state.busy;
+  if (t3 && !t3Raf) t3Raf = requestAnimationFrame(() => ((t3Raf = 0), t3?.update()));
+}
+
+/* ---------- optional 3D view (tag-3d.ts loads Three.js on first tap) ---------- */
+let t3: Tag3D | null = null,
+  t3Raf = 0;
+const tLook = () => ({ ...tDim(), epoxy: !tEng(), fitting: rv('ta'), draw: drawTag });
+function close3d() {
+  if (t3) {
+    t3.close();
+    // a released 3D canvas can't be used again: put a fresh one in its place
+    const c = $('#t3c');
+    c.replaceWith(c.cloneNode(false));
+  }
+  t3 = null;
+  $('#t3s').hidden = $('#t3f').hidden = $('#t3h').hidden = true;
+  $('#t3b').textContent = 'View in 3D';
+}
+async function toggle3d() {
+  if (t3) return close3d();
+  if (!canShow3d()) {
+    $('#t3b').hidden = true;
+    return toast('This phone can’t show 3D. The preview above shows the tag.');
+  }
+  const b = $('#t3b');
+  b.disabled = true;
+  b.textContent = 'Loading 3D…';
+  $('#t3s').hidden = false;
+  try {
+    t3 = await open3d($('#t3c'), tLook);
+    $('#t3f').hidden = $('#t3h').hidden = false;
+    b.textContent = 'Close 3D';
+  } catch {
+    close3d();
+    toast('The 3D view could not load. Check the connection and try again.');
+  } finally {
+    b.disabled = false;
+  }
 }
 function tSheet(no) {
   const c = document.createElement('canvas');
@@ -335,5 +375,8 @@ export function init() {
     nextOrder(tReset, 'save');
   };
   $('#tnew').onclick = tReset;
+  $('#t3b').onclick = () => void toggle3d();
+  $('#t3f').onclick = () => t3?.flip();
+  onLeaveView('tag', close3d); // free the phone's graphics memory
   tPreview();
 }
