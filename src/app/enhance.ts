@@ -36,13 +36,9 @@ export function init() {
 
   const home = document.getElementById('vHome');
 
-  /* ---------- home: intro, booking labels, install ---------- */
+  /* ---------- home: booking labels, install ---------- */
   if (home) {
-    const hd = document.createElement('div');
-    hd.className = 'home-hd';
-    hd.innerHTML =
-      '<h2 class="home-hl">What are we printing today?</h2><p class="home-meta">Parkcity Commerce Square · Bintulu</p>';
-    home.prepend(hd);
+    // the greeting card is built in home-layout.ts
 
     const setGo = (id, label) => {
       const g = $('.bkc[data-go="' + id + '"] .go', home);

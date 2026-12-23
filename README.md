@@ -120,6 +120,12 @@ Everything runs in the browser on the phone. No server, no upload, no storage of
 
 ## Changelog
 
+### v2.4 (23 Dec 2026): Stationery world
+
+- A living illustrated background on every screen: a study room with bookshelves, a lamp and sticky notes above, an ink sea with a paper boat, and below it notebook lines with paper planes and rising eraser bits. Scrolling sinks into the ink. Still under "reduce motion".
+- Home: greeting card with four quick buttons (IC Copy, To PDF, Passport, PDF Tools), swipeable booking cards, utilities as one list, and a floating tab bar (Home, Booking, + Send files, Tools, Theme).
+- Dark mode is now ink navy at dusk.
+
 ### v2.3 (23 Dec 2026): Name tag in 3D
 
 - "View in 3D" on the Name Tag screen: drag to turn the tag, Turn over to see the back. Loads only on tap.

@@ -25,6 +25,8 @@ import { init as theme } from './features/home/theme';
 import { init as easter_eggs } from './features/home/easter-eggs';
 import { init as start } from './app/start';
 import { init as enhance } from './app/enhance';
+import { init as scene } from './app/scene';
+import { init as homeLayout } from './app/home-layout';
 import { init as qrMaker } from './features/qr-poster/qr-maker';
 import { init as labels } from './features/labels/labels';
 import { init as staffOrders } from './features/staff/orders';
@@ -52,5 +54,7 @@ theme();
 easter_eggs();
 start();
 enhance();
+homeLayout(); // after enhance(): lays out Home and the tab bar
+scene(); // the stationery world behind every screen
 qrMaker();
 labels(); // added in v2.1, after the original start-up order
