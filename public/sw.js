@@ -19,7 +19,7 @@ self.addEventListener('activate', (e) => {
   self.clients.claim();
 });
 
-// Images shared from other apps (WhatsApp, Gallery…) arrive here as a POST.
+// Files shared from other apps (WhatsApp, Gallery…) arrive here as a POST.
 async function share(req) {
   try {
     const fs = (await req.formData()).getAll('img').filter((f) => f && f.size),
@@ -28,7 +28,13 @@ async function share(req) {
     for (let i = 0; i < fs.length; i++)
       await c.put(
         new Request('shared/' + i),
-        new Response(fs[i], { headers: { 'content-type': fs[i].type || 'image/*' } }),
+        new Response(fs[i], {
+          // keep the file name (Combine & Print sorts and lists by it)
+          headers: {
+            'content-type': fs[i].type || 'image/*',
+            'x-name': encodeURIComponent(fs[i].name || ''),
+          },
+        }),
       );
   } catch (e) {}
   return Response.redirect(new URL('index.html?shared=1', self.registration.scope).href, 303);

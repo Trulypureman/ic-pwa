@@ -191,6 +191,21 @@
 <input type="file" id="stif" accept=".txt,.json,text/plain,application/json" multiple hidden>
 <p class="hint">Collected orders are removed 90 days after pickup.</p></section>
 </div>
+<div class="view" id="vCombine" hidden>
+<p class="lead">Put a customer's files into one PDF and print it once. Share several PDFs or photos from WhatsApp to Synly PS, or add them here.</p>
+<section><h2><i>1</i>Files <span class="st ok" id="cbc"></span></h2>
+<div class="row"><button class="p" id="cba">Add files</button><button id="cbs" disabled>Sort A–Z</button></div>
+<input type="file" id="cbi" multiple accept="application/pdf,.pdf,image/*" hidden>
+<div class="ul" id="cbl"></div>
+<p class="hint" id="cbe">No files yet. Files print in this order; use the arrows to change it.</p>
+<p class="hint" id="cbw" hidden></p></section>
+<section><h2><i>2</i>Options</h2><div class="opt"><label class="chip"><input type="checkbox" id="cbb">Blank page between files</label></div>
+<p class="hint">For 2-sided printing: a blank page is added after a file with an odd number of pages, so each file starts on its own sheet.</p></section>
+<section><h2><i>3</i>Print</h2>
+<button class="p" id="cbp" disabled style="width:100%">Combine &amp; Share</button>
+<div class="row" style="margin-top:10px"><button id="cbv" disabled>Save PDF</button><button id="cbx" disabled>Clear all</button></div>
+<p class="hint">In the share menu, choose Canon PRINT Business (or your printer app).</p></section>
+</div>
 <div class="view" id="vTag" hidden>
 <p class="lead">Design your name tag and see a preview. Our cashier will confirm and record your order.</p>
 <section><h2><i>1</i>Type</h2><div class="seg" role="radiogroup" aria-label="Name tag type">

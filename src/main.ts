@@ -30,6 +30,7 @@ import { init as homeLayout } from './app/home-layout';
 import { init as qrMaker } from './features/qr-poster/qr-maker';
 import { init as labels } from './features/labels/labels';
 import { init as staffOrders } from './features/staff/orders';
+import { init as staffCombine } from './features/staff/combine';
 import { init as staff } from './features/staff/staff';
 
 ic_copy();
@@ -38,6 +39,7 @@ crop();
 qr_poster();
 // staff tools first, then staff mode itself; both before nav(), so links already need the code
 staffOrders();
+staffCombine();
 staff();
 nav();
 to_pdf();

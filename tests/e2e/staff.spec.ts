@@ -44,6 +44,7 @@ test('Staff: hold logo, set code, dashboard, lock, wrong code, unlock', async ({
   await expect(app.locator('#ttl')).toHaveText('Staff dashboard');
   await expect(app.locator('#sd1')).toHaveText('0');
   await expect(app.locator('#sdm [data-go="orders"]')).toContainText('Orders');
+  await expect(app.locator('#sdm [data-go="combine"]')).toContainText('Combine & Print');
 
   await app.locator('#stlk').click();
   await expect(app.locator('#vHome')).toBeVisible();

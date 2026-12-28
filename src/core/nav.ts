@@ -15,6 +15,7 @@ const VIEWS = {
     tag: 'vTag',
     staff: 'vStaff',
     orders: 'vOrders',
+    combine: 'vCombine',
     labels: 'vLbl',
     unlock: 'vUnl',
     collage: 'vCol',
@@ -32,6 +33,7 @@ const VIEWS = {
     tag: 'Name Tag',
     staff: 'Staff dashboard',
     orders: 'Orders',
+    combine: 'Combine & Print',
     labels: 'Name Labels',
     unlock: 'Unlock PDF',
     collage: 'Collage',
@@ -72,7 +74,7 @@ function show(v) {
   }
   if (view && view !== v) leaveListeners.get(view)?.();
   view = v;
-  mode = /^(ic|qr|pdf|unlock|collage|photo|resize|pdft)$/.test(v) ? v : 'home';
+  mode = /^(ic|qr|pdf|unlock|collage|photo|resize|pdft|combine)$/.test(v) ? v : 'home';
   if (mode != 'home')
     try {
       localStorage.mode = v;

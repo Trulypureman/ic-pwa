@@ -37,6 +37,7 @@ Customers send IC or driving licence screenshots to the shop phone. Printing the
 - **Scan** (in To PDF): take a photo of a document, drag the 4 corners, and it is straightened and cleaned (Colour, Grey or Black & white), snapping to A4 proportions when close; each scan becomes a PDF page
 - **Staff dashboard** (shop phones only): hold the header logo for about a second and enter the staff code (4–6 digits, chosen the first time; use the same code on every shop phone). The dashboard is shared by all staff: numbers for To do, Ready for pickup and New today, a tile per staff tool, and Change staff code / Lock / Reset for that phone. Locks after 1 hour idle and when the app restarts.
   - **Orders**: every stamp and name tag order submitted on that phone, status Received / Ready / Collected, search by order number, name or phone, filter by status. Phones do not sync: **Share all orders** sends a file to the staff WhatsApp group and **Import** on another phone adds it (duplicates skipped, newer status wins). Collected orders are removed after 90 days.
+  - **Combine & Print**: a customer's many files become one PDF to print once. Share several PDFs or photos from WhatsApp to Synly PS (on a staff phone, shared PDFs open here instead of Unlock PDF), or tap Add files. Reorder, Sort A–Z, page count per file and in total, print-locked PDFs open by themselves and password-locked ones ask on the spot, photos become A4 pages, optional blank page after odd-length files for 2-sided printing. Combine & Share (choose Canon PRINT Business) or Save PDF. Word files are left out (use To PDF)
   - New staff tools plug into the dashboard; see `src/features/staff/sections.ts`.
   - Parked idea: the POS PC as a staff server for live sync, see `docs/future/pos-pc-staff-server.md`
   - The code hides staff tools from customers; it is not strong security (see `docs/adr/0004-staff-order-book.md`)
@@ -119,6 +120,11 @@ On the phone, the app updates itself: a "new version is ready" message appears; 
 Everything runs in the browser on the phone. No server, no upload, no storage of customer images. Handle printed and shared copies of IC carefully.
 
 ## Changelog
+
+### v2.5 (28 Dec 2026): Combine & Print
+
+- Staff dashboard → Combine & Print: many PDFs and photos into one PDF, then print once.
+- Shared files keep their names; files shared or dropped from Home now always reach the right screen (they could land in IC Copy while the screen was still sliding).
 
 ### v2.4 (23 Dec 2026): Stationery world
 

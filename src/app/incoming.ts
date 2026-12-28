@@ -13,59 +13,67 @@ import { qload } from '../features/qr-poster/qr-poster';
 import { rsAdd } from '../features/resize/resize';
 import { padd } from '../features/to-pdf/to-pdf';
 import { uadd } from '../features/unlock/unlock';
+import { cbAdd } from '../features/staff/combine';
+import { hasPin } from '../features/staff/pin';
 
-const take = (fs) => {
-  if (mode == 'home')
-    go(fs.some(isPdfF) ? 'unlock' : fs.some((f) => /\.docx$/i.test(f.name || '')) ? 'pdf' : lastSvc());
-  mode == 'unlock'
-    ? uadd(fs)
-    : mode == 'collage'
-      ? kadd(fs)
-      : mode == 'photo'
-        ? phAdd(fs)
-        : mode == 'resize'
-          ? rsAdd(fs)
-          : mode == 'pdft'
-            ? ptAdd(fs)
-            : mode == 'qr'
-              ? qload(fs)
-              : mode == 'pdf'
-                ? padd(fs)
-                : enqueue(fs);
+/** On a shop phone (staff mode set up), PDFs go to Combine & Print instead of Unlock PDF. */
+const pdfScreen = () => (hasPin() ? 'combine' : 'unlock');
+
+/** Which screen should receive these files: the one on screen, or a good one picked from Home. */
+const target = (fs: (File | Blob)[]) =>
+  mode != 'home'
+    ? mode
+    : fs.some(isPdfF)
+      ? pdfScreen()
+      : fs.some((f) => /\.docx$/i.test((f as File).name || '') || /wordprocessingml/.test(f.type || ''))
+        ? 'pdf'
+        : lastSvc();
+
+const ADD: Record<string, (fs: any[]) => unknown> = {
+  combine: cbAdd,
+  unlock: uadd,
+  collage: kadd,
+  photo: phAdd,
+  resize: rsAdd,
+  pdft: ptAdd,
+  qr: qload,
+  pdf: padd,
 };
+
+/**
+ * Hand the files to a screen. Decide the screen first: go() changes screens
+ * after the slide animation, so `mode` is not updated yet when it returns.
+ */
+function deliver(fs: (File | Blob)[], fresh: boolean) {
+  const t = target(fs);
+  if (t != mode) go(t);
+  const add = ADD[t];
+  if (add) return add(fs);
+  // IC Copy: a share starts a new copy, a paste or drop adds to it
+  if (fresh) {
+    clearAll();
+    render();
+  }
+  enqueue(fs as File[]);
+}
+const take = (fs) => deliver(fs, false);
 export async function takeShared() {
   if (!/[?&]shared=/.test(location.search)) return;
   history.replaceState(null, '', location.pathname);
   try {
     const c = await caches.open('ic-share'),
       fs = [];
-    for (const k of await c.keys()) {
+    const keys = [...(await c.keys())].sort((x, y) => +x.url.split('/').pop()! - +y.url.split('/').pop()!);
+    for (const k of keys) {
       const r = await c.match(k);
-      if (r) fs.push(await r.blob());
+      if (r) {
+        const b = await r.blob(),
+          name = decodeURIComponent(r.headers.get('x-name') || '');
+        fs.push(name ? new File([b], name, { type: b.type }) : b);
+      }
       await c.delete(k);
     }
-    if (fs.length) {
-      if (mode == 'home')
-        go(
-          fs.some((f) => /pdf/.test(f.type || ''))
-            ? 'unlock'
-            : fs.some((f) => /wordprocessingml/.test(f.type || ''))
-              ? 'pdf'
-              : lastSvc(),
-        );
-      if (mode == 'unlock') uadd(fs);
-      else if (mode == 'collage') kadd(fs);
-      else if (mode == 'photo') phAdd(fs);
-      else if (mode == 'resize') rsAdd(fs);
-      else if (mode == 'pdft') ptAdd(fs);
-      else if (mode == 'qr') qload(fs);
-      else if (mode == 'pdf') padd(fs);
-      else {
-        clearAll();
-        render();
-        enqueue(fs);
-      }
-    }
+    if (fs.length) deliver(fs, true);
   } catch (e) {}
 }
 
