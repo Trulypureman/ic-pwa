@@ -17,7 +17,6 @@ import { markSer, newSer } from '../../core/serial';
 import { toast } from '../../core/toast';
 import { registerCropTarget } from '../../core/crop';
 import { onRefresh } from '../../core/refresh';
-import { MODELS, fitting, modelLabel, sizeText } from './models';
 
 /* ---------- Stamp booking: design + preview, cashier submits a B&W PDF (STMP + last 4 digits of phone) ---------- */
 // All stamp geometry in mm. Rectangle 70 × 25 with 5 mm kept clear on every side; round drawn at its 60 mm maximum.
@@ -295,55 +294,6 @@ function sPreview() {
     : cmb
       ? 'Preview in your ink colour. Combination stamp: our staff choose the model and size to suit your text.'
       : 'Preview in your ink colour at maximum size (6 cm across). Our staff choose the final size to suit your text.';
-  sFit();
-}
-
-/* ---------- which stamp models fit (models.ts) ---------- */
-const sLines = () =>
-  ['r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 'r8'].filter((k) => $('#' + k).value.trim()).length;
-/** Pick lists for the cashier's Model boxes, one per shape. */
-function sModelLists() {
-  for (const shape of ['rect', 'round']) {
-    const dl = document.createElement('datalist');
-    dl.id = 'dm-' + shape;
-    for (const m of MODELS.filter((x) => x.shape == shape)) {
-      const o = document.createElement('option');
-      o.value = modelLabel(m);
-      dl.append(o);
-    }
-    document.body.append(dl);
-  }
-}
-const listFor = (shape: string) => (shape == 'round' ? 'dm-round' : shape == 'rect' ? 'dm-rect' : '');
-/** Show the models that fit, and offer them to the cashier as one-tap choices. */
-function sFit() {
-  const shape = sShape(),
-    n = sLines(),
-    fits = fitting(shape, n),
-    hint = $('#sfit'),
-    sug = $('#smsug');
-  $('#sm').setAttribute('list', listFor(shape));
-  hint.hidden = sug.hidden = !(shape == 'round' || (shape == 'rect' && n > 0));
-  if (hint.hidden) return;
-  if (shape == 'rect' && !fits.length) {
-    hint.textContent = `${n} lines is more than our self-ink models hold (up to 6). Our staff will advise.`;
-    sug.hidden = true;
-    return;
-  }
-  hint.textContent =
-    (shape == 'round' ? 'Round self-ink models: ' : `Self-ink models for ${n} line${n > 1 ? 's' : ''}: `) +
-    fits.map((m) => `${m.name} (${sizeText(m)})`).join(', ') +
-    '.';
-  sug.replaceChildren(
-    ...fits.map((m) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'chip';
-      b.dataset.model = modelLabel(m);
-      b.textContent = m.name;
-      return b;
-    }),
-  );
 }
 let sId = newSer('STMP');
 const sDig = () => $('#st').value.replace(/\D/g, ''),
@@ -753,9 +703,7 @@ function sOrder() {
     const l = document.createElement('label');
     l.className = 'fn';
     l.style.margin = '0';
-    l.innerHTML = `Model for stamp ${i + 1} <small style="color:var(--mu)">(${{ rect: 'rectangle', round: 'round', combo: 'combination' }[o.r.ss]})</small><input data-m="${i}" maxlength="40" placeholder="e.g. Shiny S-844" autocomplete="off">`;
-    const list = listFor(o.r.ss);
-    if (list) l.querySelector('input').setAttribute('list', list);
+    l.innerHTML = `Model for stamp ${i + 1} <small style="color:var(--mu)">(${{ rect: 'rectangle', round: 'round', combo: 'combination' }[o.r.ss]})</small><input data-m="${i}" maxlength="40" placeholder="e.g. Shiny S-844">`;
     l.querySelector('input').value = o.model || '';
     $('#sml').append(l);
   });
@@ -811,15 +759,6 @@ function sReset() {
 /** Wire up the screen. Called once at start-up, in the original order. */
 export function init() {
   registerCropTarget('a', { title: () => 'sample', done: (c, box) => acrop(c, box) });
-  sModelLists();
-  // tap a suggested model to fill the cashier's Model box
-  $('#smsug').addEventListener('click', (e) => {
-    const b = closest(e, '[data-model]');
-    if (!b) return;
-    const m = $('#sm');
-    m.value = b.dataset.model;
-    m.dispatchEvent(new Event('input', { bubbles: true }));
-  });
   onRefresh(() => ($('#sb').disabled = state.busy || !(sReady() || SO.length)));
   $('#radd').onclick = () => {
     sFields.n = Math.min(8, (sFields.n || 3) + 1);
