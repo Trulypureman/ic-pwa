@@ -61,7 +61,7 @@ const cap = (title, sub) => `
 ${sub ? `<div style="margin-top:10px;font:400 34px/1.3 A,sans-serif;color:#cfe8dc">${sub}</div>` : ''}</div></div>`;
 const caps = {
   'cap-1.png': cap('Custom self-ink stamps', 'Shiny and Trodat, made to order'),
-  'cap-2.png': cap('Rectangle · Round · Combination', 'Your text, your logo'),
+  'cap-2.png': cap('Any shape', 'Rectangle, round or combination, with your text or logo'),
   'cap-3.png': cap('Name tags', 'Engraved or epoxy with emblem'),
   'end.png': `
 <div style="position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 20%,#2a6b52,#0c1626 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 60px;color:#fff">
