@@ -1121,6 +1121,7 @@ button.wa,
   border-top: 2.5px solid currentColor;
   border-bottom: 2.5px solid currentColor;
 }
+/* engraved plate swatch on the name tag size options */
 .plate {
   display: block;
   width: 60px;
@@ -1132,9 +1133,20 @@ button.wa,
   background: #111;
   box-shadow: 0 0 0 2px #e6e6e6;
 }
-.plate.epx {
-  background: linear-gradient(90deg, #e8c766 0 30%, #111 30%);
-  box-shadow: 0 0 0 2px #b98a1f;
+/* product pictures on choice cards (rendered with Blender: tools/blender/products.py) */
+.pimg {
+  display: block;
+  width: 100%;
+  max-width: 180px;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  margin: -4px auto 6px;
+  object-fit: contain;
+  pointer-events: none;
+}
+.seg3 .pimg,
+.pick.sm .pimg {
+  max-width: 120px;
 }
 
 /* ============ 9. INPUTS ============ */

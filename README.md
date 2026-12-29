@@ -82,6 +82,19 @@ npm run dev          # open the address it prints; changes show instantly
 npm run check        # types + unit tests + build + browser tests (run before every push)
 ```
 
+### Product pictures (Blender)
+
+The pictures on the Stamp and Name Tag choice cards (`public/img/products/`) are
+rendered by a script, not drawn by hand. To change a shape or size, edit
+`tools/blender/products.py` and run it with [Blender](https://www.blender.org) 4.2 LTS:
+
+```bash
+blender -b -P tools/blender/products.py -- public/img/products            # all
+blender -b -P tools/blender/products.py -- public/img/products tag-pin    # just one
+```
+
+The models are generic stand-ins until they are matched to the shop's own stock.
+
 ## Publish
 
 Every push to `main` is tested and published to GitHub Pages by GitHub Actions
@@ -120,6 +133,10 @@ On the phone, the app updates itself: a "new version is ready" message appears; 
 Everything runs in the browser on the phone. No server, no upload, no storage of customer images. Handle printed and shared copies of IC carefully.
 
 ## Changelog
+
+### v2.6 (29 Dec 2026): Product pictures
+
+- Stamp type (Regular, Self-ink), name tag type (Engraved, Epoxy) and attachment (Pin, Magnet, Special pin) choices show rendered product pictures, made in Blender (about 14 KB each).
 
 ### v2.5 (28 Dec 2026): Combine & Print
 
