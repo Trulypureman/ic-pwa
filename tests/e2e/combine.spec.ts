@@ -20,6 +20,8 @@ test('Combine & Print: PDFs, a photo and a locked PDF become one PDF; Word is le
     ]);
   const rows = app.locator('#cbl .uf');
   await expect(rows).toHaveCount(6);
+  // the PDF engine loads on first use; on a busy test machine that can take a while
+  await expect(app.locator('#cbl')).not.toContainText('Reading…', { timeout: 30_000 });
   await expect(rows.nth(4)).toContainText('Word file');
   await expect(rows.nth(3)).toContainText('Password needed');
   await expect(app.locator('#cbw')).toHaveText('2 files will be left out. Check the list.');

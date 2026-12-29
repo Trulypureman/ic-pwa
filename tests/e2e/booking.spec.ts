@@ -59,3 +59,21 @@ test('Name tag: epoxy with Malaysia emblem makes an NTAGS order', async ({ app }
   await app.locator('#tshare').click();
   expect((await lastShare(app))?.files[0]).toMatch(/^NTAGS\d{6}\.pdf$/);
 });
+
+test('Stamp booking: models that fit are suggested and fill the Model box', async ({ app }) => {
+  await open(app, 'stamp');
+  await expect(app.locator('#sfit')).toBeHidden();
+  for (const [id, t] of [
+    ['#r1', 'SYNLY TRADING'],
+    ['#r2', 'BINTULU'],
+    ['#r3', '086-123 456'],
+  ])
+    await app.locator(id).fill(t);
+  await expect(app.locator('#sfit')).toContainText('Self-ink models for 3 lines: Shiny S-842 (38 × 14 mm)');
+  await expect(app.locator('#sfit')).not.toContainText('4910');
+  await app.locator('#smsug [data-model^="Shiny S-843"]').click();
+  await expect(app.locator('#sm')).toHaveValue('Shiny S-843 (47 × 18 mm)');
+  await pick(app, 'ss', 'round');
+  await expect(app.locator('#sfit')).toContainText('Round self-ink models: Shiny R-532 (Ø 32 mm)');
+  await expect(app.locator('#sm')).toHaveAttribute('list', 'dm-round');
+});

@@ -134,6 +134,10 @@ Everything runs in the browser on the phone. No server, no upload, no storage of
 
 ## Changelog
 
+### v2.7 (29 Dec 2026): Stamp models
+
+- Stamp Booking suggests the self-ink models that fit (Shiny S-842 to S-845, Shiny R-532 / R-538 / R-542, Trodat Printy 4910 to 4915) from the shape and number of lines. The cashier taps one to fill the Model box, or picks from the list. Sizes are from online listings; confirm against the boxes and correct `src/features/stamp/models.ts`.
+
 ### v2.6 (29 Dec 2026): Product pictures
 
 - Stamp type (Regular, Self-ink), name tag type (Engraved, Epoxy) and attachment (Pin, Magnet, Special pin) choices show rendered product pictures, made in Blender (about 14 KB each).
