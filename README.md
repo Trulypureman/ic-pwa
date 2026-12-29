@@ -95,6 +95,20 @@ blender -b -P tools/blender/products.py -- public/img/products tag-pin    # just
 
 The models are generic stand-ins until they are matched to the shop's own stock.
 
+### Ad video
+
+A 12-second vertical ad (720 × 1280) for WhatsApp Status, Instagram Reels and TikTok:
+a self-ink stamp and a round stamp pressing their marks, two name tags, then an end
+card with the app link. Everything is made by scripts in `tools/ad-video/`, so it can be
+changed and made again (needs Blender 4.2 LTS and ffmpeg; about 35 minutes):
+
+```bash
+tools/ad-video/make.sh /tmp/ad synly-ad.mp4
+```
+
+Captions and the end card are in `assets.cjs`; the 3D scene and timing in `ad.py`.
+The video has no music: add a track in Instagram, TikTok or CapCut when posting.
+
 ## Publish
 
 Every push to `main` is tested and published to GitHub Pages by GitHub Actions
